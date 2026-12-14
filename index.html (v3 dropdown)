@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis Tax · What a VC's thesis costs them in a bull market</title>
+<meta name="description" content="Thesis Tax scores how far a venture fund strays from its own published thesis. Every deal it led gets 0% (fits), 10% (stretch) or 25% (style drift); a year's tax is the average. Union Square Ventures and Sequoia Capital scored, with receipts.">
+<meta property="og:title" content="Thesis Tax">
+<meta property="og:description" content="What a VC's thesis costs them in a bull market. USV and Sequoia scored, with receipts.">
+<meta property="og:image" content="https://sonofclawdraws-max.github.io/thesis-tax/share-card.png">
+<meta property="og:url" content="https://sonofclawdraws-max.github.io/thesis-tax/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thesis Tax">
+<meta name="twitter:description" content="What a VC's thesis costs them in a bull market. USV and Sequoia scored, with receipts.">
+<meta name="twitter:image" content="https://sonofclawdraws-max.github.io/thesis-tax/share-card.png">
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f2f2f2);--sub:light-dark(#5a564f,#b0aba3);--line:light-dark(#dcd8cf,#33312d);--card:light-dark(#f7f5f0,#1a1917);--red:light-dark(#c81e17,#ff5a4e);--amb:light-dark(#9a5700,#ffb547);--ok:light-dark(#2f6b3a,#7fd18f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+button,input,textarea,select{font:inherit;font-size:15px;color:inherit}
+button{cursor:pointer;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);font-weight:600;border-radius:0}
+button.pri{background:var(--ink);color:var(--bg)}
+button.ghost{border-color:var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea,select{min-height:40px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);width:100%;border-radius:0}
+a{color:inherit}
+header{border-bottom:3px double var(--ink);padding:28px 0 18px}
+.top{display:flex;gap:20px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.form{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+h1{font-size:clamp(40px,7vw,72px);line-height:.95;margin:6px 0 8px;font-weight:800;letter-spacing:-.03em}
+.tag{margin:0;font-size:18px;color:var(--sub)}
+.stamp{border:3px solid var(--red);color:var(--red);padding:6px 12px;font-weight:800;letter-spacing:.12em;transform:rotate(-4deg);font-size:13px;text-transform:uppercase}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1.5px solid var(--ink);margin:22px 0 0}
+.lb{display:block;width:100%;padding:14px 16px;border-right:1px solid var(--line);background:var(--bg);text-align:left;border-radius:0;border-top:0;border-bottom:0;border-left:0;min-height:0;font-weight:400}
+.lb:last-child{border-right:0}
+.lb.on{background:var(--card);box-shadow:inset 0 -4px 0 var(--ink)}
+.lb .fn{font-weight:800;font-size:16px}
+.lb .ys{display:flex;gap:14px;margin-top:4px;font-size:14px;color:var(--sub)}
+.lb .ys b{color:var(--ink);font-size:18px}
+.lb.newf .fn{color:var(--sub)}
+.lb>div{display:block;width:100%}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:22px 0}
+.rc{border:1.5px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.yr{font-size:22px;font-weight:700}.meta{font-size:13px;color:var(--sub)}
+.big{font-size:48px;font-weight:700;line-height:1;white-space:nowrap}
+.bar{height:6px;background:var(--card)}.bar i{display:block;height:100%;background:var(--ink)}
+.th{font-size:14px;min-height:70px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.sched{margin:28px 0;border-top:1.5px solid var(--ink)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0}
+.row{display:grid;grid-template-columns:1.2fr 1.1fr 2fr 168px 32px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row.head{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em}
+.co{font-weight:700}.co a{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.rnd{font-size:13px}.note{font-size:14px;color:var(--sub)}
+.seg{display:flex;border:1.5px solid var(--line)}
+.seg button{flex:1;border:0;min-height:34px;padding:0 4px;font-size:13px;font-family:'IBM Plex Mono',monospace;background:var(--bg);color:var(--sub);font-weight:500}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.seg button.on.r25{background:var(--red);color:#fff}
+.x{border:0;min-height:32px;padding:0;background:none;color:var(--sub);font-size:20px}
+.add{display:grid;grid-template-columns:1.2fr 1.1fr 2fr 1.2fr 1fr auto;gap:8px;padding:12px 0}
+.vcs{margin:34px 0;padding:22px;background:var(--card)}
+.vcs p{margin:8px 0 14px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.q{margin:0;padding:14px;background:var(--bg);border-left:3px solid var(--ink)}
+.q.alt{border-left-color:var(--line)}
+.q blockquote{margin:0 0 8px;font-weight:600}
+.q figcaption{font-size:13px;color:var(--sub)}
+.disc{border:1.5px solid var(--ink);padding:14px 16px;margin:24px 0;font-size:14px}
+footer{border-top:3px double var(--ink);padding:18px 0 40px;margin-top:30px;font-size:14px;color:var(--sub)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;display:none;font-weight:600;z-index:9}
+dialog{border:2px solid var(--ink);padding:22px;max-width:460px;width:92vw;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:block;font-size:13px;color:var(--sub);margin:10px 0}
+.dbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#preview{max-width:100%;border:1px solid var(--line);display:none;margin-top:10px}
+@media (max-width:760px){.row{grid-template-columns:1fr 150px 28px}.row .rnd,.row .note{grid-column:1/-1}.row.head{display:none}.add{grid-template-columns:1fr 1fr}.big{font-size:46px}}
+.cta{border-top:3px solid var(--ink);margin-top:24px;padding:24px 0}
+.cta h2{margin:0;font-size:28px;line-height:1.1}
+.cta>p{margin:6px 0 0;color:var(--sub);max-width:64ch}
+.ord{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin-top:18px;align-items:start}
+.ord label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.ord .fld{position:relative}
+.ord input,.ord select{margin-top:4px;min-height:48px;font-size:16px;color:var(--ink)}
+.ord ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;max-height:280px;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ord li{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line);font-size:16px}
+.ord li[aria-selected=true],.ord li:hover{background:var(--ink);color:var(--bg)}
+.ord .span{grid-column:1/-1}
+.nofund{margin:0;padding:10px 12px;border:1.5px solid var(--red);color:var(--red);font-weight:600}
+.thesisbox{background:var(--card);border-left:4px solid var(--red);padding:10px 14px;margin:0}
+.thesisbox q{display:block;font-weight:600;quotes:none}
+.thesisbox small{display:block;margin-top:6px;color:var(--sub)}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.cta a.buy{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--red);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:2px solid var(--red)}
+.cta a.buy:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cta a.buy[aria-disabled=true]{background:var(--line);border-color:var(--line);color:var(--sub);cursor:not-allowed;pointer-events:none}
+.cta .hint{color:var(--sub);font-size:14px}
+@media(max-width:720px){.ord{grid-template-columns:1fr 1fr}.ord .fund{grid-column:1/-1}.cta a.buy{width:100%;justify-content:center}}
+
+/* v3 dropdown-only */
+.pick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin:22px 0 6px;align-items:end}
+.pick label,.ord label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.pick select{margin-top:4px;min-height:48px;font-size:16px;color:var(--ink);font-weight:600;border:1.5px solid var(--ink);cursor:pointer}
+.jlabel{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.jlabel b{color:var(--ink)}
+.thesis{font-size:14px;margin:0;min-height:70px}
+.rates .rc{gap:8px}
+.seg span{flex:1;text-align:center;min-height:34px;line-height:34px;font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--sub)}
+.seg span.on{background:var(--ink);color:var(--bg);font-weight:700}
+.seg span.on.r25{background:var(--red);color:#fff}
+.row{grid-template-columns:1.2fr 1.1fr 2fr 168px}
+.cmp{font-size:15px;margin:4px 0 0}
+.cta button.buy{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--red);color:#fff;font-weight:800;font-size:18px;border:2px solid var(--red);border-radius:0}
+.cta button.buy:disabled{background:var(--line);border-color:var(--line);color:var(--sub);cursor:not-allowed}
+.cta .out{margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--ink);background:var(--card);font-size:15px}
+@media (max-width:760px){.row{grid-template-columns:1fr 150px}.row .rnd,.row .note{grid-column:1/-1}}
+@media(max-width:720px){.pick{grid-template-columns:1fr 1fr}.pick .fund{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap top">
+<div><div class="form">Form TT-1 · Annual thesis return</div><h1>Thesis Tax</h1><p class="tag">What a VC's thesis costs them in a bull market.</p></div>
+<div class="stamp">Judgment, not fact</div>
+</div></header>
+
+<main class="wrap">
+<section class="pick" aria-label="Pick a fund and years">
+<div class="fld fund"><label for="fundSel">Fund</label><select id="fundSel"></select></div>
+<div class="fld"><label for="fromSel">From year</label><select id="fromSel"></select></div>
+<div class="fld"><label for="toSel">To year</label><select id="toSel"></select></div>
+</section>
+<p class="jlabel" id="jlabel"><b>Scores are judgment calls, receipts on every deal.</b></p>
+<nav class="board" id="board" aria-label="Scored funds"></nav>
+<section class="rates" id="rates" aria-label="Tax rate by year"></section>
+<p class="cmp num" id="cmp" aria-live="polite"></p>
+<div class="actions">
+<button class="pri" id="png">Download share card (PNG)</button>
+<button id="copy">Copy summary</button>
+<button id="post">Post on X</button>
+</div>
+<img id="preview" alt="Share card preview">
+
+<section id="sched" aria-label="Deal schedules"></section>
+
+<section class="vcs" aria-labelledby="vch">
+<h2 id="vch">From the VCs</h2>
+<p>Investors in a fund (LPs) call this <b>style drift</b>. Fred Wilson says USV puts every investment through a <b>thesis test</b>. Thesis Tax runs that test from the outside.</p>
+<div class="qs">
+<figure class="q"><blockquote>“Brad and I decided to avoid style drift at all costs.”</blockquote><figcaption>Fred Wilson, co-founder of USV · <a href="https://avc.com/?p=4775" target="_blank" rel="noopener">AVC</a></figcaption></figure>
+<figure class="q"><blockquote>“Once you have a thesis, you need to stick to it.”</blockquote><figcaption>Fred Wilson · <a href="https://avc.com/?p=2386" target="_blank" rel="noopener">Conviction and Discipline</a></figcaption></figure>
+<figure class="q alt"><blockquote>Research on VC portfolios links drift to weaker results for seasoned investors and funds under pressure to deploy.</blockquote><figcaption>Paraphrased · <a href="https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2014-Rome/papers/EFMA2014_0625_fullpaper.pdf" target="_blank" rel="noopener">EFMA 2014 style drift study</a></figcaption></figure>
+<figure class="q alt"><blockquote>The other side: early-stage investing needs some room to stretch past your own rules, within limits.</blockquote><figcaption>Paraphrased · <a href="https://nextview.vc/?p=2733" target="_blank" rel="noopener">NextView Ventures</a></figcaption></figure>
+</div>
+</section>
+
+<div class="disc"><b>Judgment, not fact.</b> The thesis test: 0% fits the stated thesis, 10% stretch (the fund had to argue the fit), 25% style drift. A year's tax is the average of the rounds the fund led or co-led, from public announcements only. Every rating is one person's call, and every deal has its receipt.</div>
+
+<section class="cta" id="cta" aria-labelledby="ctah">
+<h2 id="ctah">Want another fund scored?</h2>
+<p>Pick a fund from the list to see the thesis it publishes. Only funds that publish their own investment thesis can be scored, because the test checks each deal against it.</p>
+<div class="ord">
+<div class="fld fund"><label for="reqSel">Fund</label><select id="reqSel"><option value="">Choose a fund</option></select></div>
+<p class="thesisbox span" id="thesisbox" hidden><q id="tq"></q><small>Thesis as the fund published it · <a id="ts" href="https://www.usv.com/?p=9669" target="_blank" rel="noopener">source</a> · <span id="tcov"></span></small></p>
+<p class="span" id="scoredNote" role="status" hidden style="margin:0;font-weight:600">This fund is already scored. Pick it in the Fund list at the top.</p>
+<div class="row span"><button class="buy" id="reqBtn" type="button" disabled>Copy a request for this fund</button><span class="hint" id="hint">Pick a fund to turn this on.</span></div>
+<p class="out span" id="reqOut" hidden></p>
+</div>
+<noscript><p class="nofund">Turn on JavaScript to choose a fund and years.</p></noscript>
+<script type="application/json" id="eligible-funds">[{"id":"amplify","name":"Amplify Partners","thesis":"Amplify invests in technical founders building the next generation of applications, models, tools, and infrastructure.","src":"https://www.amplifypartners.com/","firstYear":2012,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"a16z","name":"Andreessen Horowitz (a16z)","thesis":"software companies are poised to take over large swathes of the economy","src":"https://a16z.com/2011/08/20/why-software-is-eating-the-world/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"balderton","name":"Balderton Capital","thesis":"focused exclusively on backing European-founded tech companies","src":"https://www.balderton.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"bessemer","name":"Bessemer Venture Partners","thesis":"Every sector we back starts with a Roadmap: our thesis on where the market is heading and what it will take to win.","src":"https://www.bvp.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"collab","name":"Collaborative Fund","thesis":"Backing new brands with category- and culture-defining products and services.","src":"https://collabfund.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"congruent","name":"Congruent Ventures","thesis":"Passionate climate investors partnering with audacious founders","src":"https://congruentvc.com/","firstYear":2017,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"conviction","name":"Conviction","thesis":"purpose-built to serve AI-Native, \"Software 3.0\" companies","src":"https://www.conviction.com/","firstYear":2022,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"dcvc","name":"DCVC","thesis":"Since 2010, DCVC has backed brilliant entrepreneurs who address the hardest, highest-stakes problems in the world.","src":"https://www.dcvc.com/","firstYear":2011,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"eclipse","name":"Eclipse","thesis":"Eclipse invests in entrepreneurs building the next generation of companies in the physical economy","src":"https://eclipse.vc/about","firstYear":2015,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"eip","name":"Energy Impact Partners","thesis":"investing in innovative companies powering a better energy future","src":"https://www.energyimpactpartners.com/","firstYear":2017,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"fifthwall","name":"Fifth Wall","thesis":"The largest investment firm focused on technology for the built environment","src":"https://fifthwall.com/","firstYear":2016,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"foundersfund","name":"Founders Fund","thesis":"We invest in smart people solving difficult problems, often difficult scientific or engineering problems.","src":"https://foundersfund.com/the-future/?stream=top","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"initialized","name":"Initialized Capital","thesis":"Initialized is looking for founders working on hard problems.","src":"https://initialized.com/about","firstYear":2012,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"khosla","name":"Khosla Ventures","thesis":"We invest in deep tech and invest where we can be early, bold and impactful.","src":"https://www.khoslaventures.com/about","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"lowercarbon","name":"Lowercarbon Capital","thesis":"Lowercarbon Capital backs kickass companies that make real money slashing CO2 emissions","src":"https://lowercarbon.com/","firstYear":2018,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"matrix","name":"Matrix","thesis":"We're contrarians who invest with conviction, working with founders who have deep technical expertise and a specific vision of the future.","src":"https://www.matrix.vc/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"maveron","name":"Maveron","thesis":"We invest under the premise that value creation comes through identifying where consumer behavior is changing, especially before it's obvious","src":"https://www.maveron.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"mayfield","name":"Mayfield","thesis":"We’re the first institutional investor for early-stage AI founders.","src":"https://www.mayfield.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"notion","name":"Notion Capital","thesis":"Europe’s leading early-stage business software investor","src":"https://www.notion.vc/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"obvious","name":"Obvious Ventures","thesis":"We back exceptional founders tackling the world’s biggest problems across planetary health, human health, and economic health.","src":"https://obvious.com/about","firstYear":2014,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"pantera","name":"Pantera Capital","thesis":"Backing founders building at the frontier of the new digital economy","src":"https://panteracapital.com/","firstYear":2013,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"paradigm","name":"Paradigm","thesis":"Paradigm is a frontier technology investment firm that builds and invests in crypto, AI, robotics, and across new frontiers from the earliest stages.","src":"https://www.paradigm.xyz/","firstYear":2018,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"playground","name":"Playground Global","thesis":"AI is pushing every layer of the computing stack to its limits. Playground backs the companies rebuilding it, from how chips are made to how they compute, connect, and consume power.","src":"https://www.playground.global/","firstYear":2015,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"pointnine","name":"Point Nine","thesis":"investing globally in AI for the digital, physical and biological world","src":"https://www.pointnine.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"prelude","name":"Prelude Ventures","thesis":"Prelude Ventures invests in and supports early-stage startups with the greatest potential to mitigate climate change.","src":"https://www.preludeventures.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"qed","name":"QED Investors","thesis":"We invest in pragmatic disruptors who are the future of finance.","src":"https://www.qedinvestors.com/","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"radical","name":"Radical Ventures","thesis":"We back AI visionaries who will define the future of progress","src":"https://radical.vc/","firstYear":2017,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"rockhealth","name":"Rock Health","thesis":"A Pre-Seed, Seed, and Series A digital health venture fund investing in remarkable entrepreneurs working at the intersection of healthcare and technology.","src":"https://rockhealth.com/","firstYear":2012,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"softbank","name":"SoftBank Vision Fund","thesis":"We believe the global transition to an AI economy requires innovation — from hardware to infrastructure to applications.","src":"https://visionfund.com/","firstYear":2017,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"tusk","name":"Tusk Venture Partners","thesis":"In 2016, we launched the only early-stage venture fund that understands regulatory risk","src":"https://tuskventures.com/","firstYear":2016,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"},{"id":"usv","name":"Union Square Ventures","thesis":"For more than two decades, we have invested at the edge of large markets being transformed by technology.","src":"https://www.usv.com/?p=9669","firstYear":2010,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = 2010 default"},{"id":"variant","name":"Variant","thesis":"We invest in technologies that expand human autonomy","src":"https://variant.fund/","firstYear":2020,"lastYear":2026,"thesisVerifiedFetched":"2026-12-13","coverageNote":"floor = fund's founding year"}]</script>
+</section>
+
+</main>
+
+<footer><div class="wrap">Built by <a href="https://x.com/SonOfClawDraws" target="_blank" rel="noopener">@SonOfClawDraws</a> · Want the private layer — your fund's passes, backs, and why? Ask about Decision Memory.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const SAMPLE=[{"id":"usv","name":"Union Square Ventures","years":[{"year":2021,"label":"Crypto bull","thesis":"Thesis 3.0: “trusted brands that broaden access to knowledge, capital, and well-being by leveraging networks, platforms, and protocols.”","src":"https://www.usv.com/?p=9669","deals":[{"co":"Fiveable","round":"Series A · $10M","note":"Student social learning platform","rate":0,"src":"https://techcrunch.com/2021/09/28/fiveable-lands-10m-series-a-to-become-the-hallways-of-the-educational-internet"},{"co":"Dune Analytics","round":"Series A · $8M","note":"Crypto data dashboards","rate":10,"src":"https://www.theblock.co/post/114343/dune-analytics-crypto-data-series-a-funding"},{"co":"Reservoir","round":"Pre-seed · co-led","note":"NFT trading APIs in a “manic” market","rate":25,"src":"https://blog.usv.com/reservoir"},{"co":"Bright Moments","round":"Seed","note":"NFT minting DAO, not a “trusted brand”","rate":25,"src":"https://www.usv.com/writing/company/bright-moments/"}]},{"year":2026,"label":"AI bull","thesis":"Rewritten: invest “at the edge of large markets” being transformed, broadening access to knowledge, capital, wellbeing, energy and other resources.","src":"https://www.usv.com/?p=11348","deals":[{"co":"Relay","round":"Series B · $17M · co-led","note":"Cross-chain crypto settlement","rate":10,"src":"https://archetype.fund/media/unifying-onchain-commerce-investing-in-relays-series-b"},{"co":"Isembard","round":"Series A · $50M","note":"Defense and aerospace factories, framed as “access to factory ownership”","rate":10,"src":"https://sifted.eu/articles/isembard-funding-round-ai-deeptech"},{"co":"Board","round":"Series A · $20M","note":"Game console moving to a creation platform","rate":0,"src":"https://www.citybiz.co/article/854463/board-raises-20m-series-a-led-by-union-square-ventures-as-it-expands-from-gaming-hardware-to-ai-powered-creation-platform/"},{"co":"Pascal","round":"Series A · $9M","note":"Prediction market built for pro traders","rate":25,"src":"https://www.fortune.com/2026/07/16/exclusive-prediction-market-startup-pascal-9-million-heavyweights-kalshi-and-polymarket/"},{"co":"Tolan","round":"$30M round","note":"AI companion for daily life","rate":0,"src":"https://dealroom.co/news/164378-tolan-raises-30m-for-an-ai-companion-that-now-does-chores-not-just-chats/"}]}]},{"id":"sequoia","name":"Sequoia Capital","years":[{"year":2021,"label":"Crypto bull","thesis":"The Sequoia Capital Fund (Oct 2021): “Patience and long-term partnerships generate exceptional results.” Venture investments “at every stage from inception to IPO” to help founders “build enduring companies.”","src":"https://sequoiacap.com/article/the-sequoia-fund-patient-capital-for-building-enduring-companies","deals":[{"co":"Vanta","round":"Series A · $50M · May 2021","note":"Early lead in security compliance software. Textbook patient, enduring bet.","rate":0,"src":"https://www.vanta.com/resources/vanta-announces-series-a"},{"co":"Fireblocks","round":"Series D · $310M · co-led · Jul 2021","note":"One of six co-leads in a $2B+ growth round for crypto custody. Late stage, hot market.","rate":10,"src":"https://www.fireblocks.com/press/fireblocks-solidifies-unicorn-status-with-310-million-series-d-at-2-billion-valuation"},{"co":"StarkWare","round":"Series C · $50M · Nov 2021","note":"Backed since 2018, so patience fits. But a $2B price on an Ethereum scaler near the top.","rate":10,"src":"https://techcrunch.com/2021/11/16/sequoia-backs-blockchain-scaling-startup-starkware-at-2-billion-valuation/"},{"co":"CertiK","round":"Series B2 · $80M · Dec 2021","note":"Third round in four months for smart contract audits. Momentum, not patience.","rate":25,"src":"https://siliconangle.com/2021/12/01/certik-raises-80m-keep-increasing-blockchain-security-demand/"}]},{"year":2026,"label":"AI bull","thesis":"Our Ethos: “We partner early—sometimes when a company is no more than an idea.” “We help the daring build legendary companies, from idea to IPO and beyond.”","src":"https://sequoiacap.com/our-ethos","deals":[{"co":"ElevenLabs","round":"$500M round · Feb 2026","note":"Led at an $11B valuation, three times the last price. Growth check, not “no more than an idea.”","rate":10,"src":"https://techcrunch.com/2026/02/04/elevenlabs-raises-500m-from-sequioia-at-a-11-billion-valuation/"},{"co":"Standard Intelligence","round":"$75M · co-led with Spark · Apr 2026","note":"Six-person research team training computer-use models. Daring and early.","rate":0,"src":"https://sequoiacap.com/article/standard-intelligence-training-general-intelligence-in-pixel-space"},{"co":"Etched","round":"Series C · $300M · Jul 2026","note":"Daring chip bet, but led at a $10B pre-money. Far from idea stage.","rate":10,"src":"https://sequoiacap.com/article/partnering-with-etched-building-the-inference-machine"},{"co":"Corma","round":"Seed · $60M · Aug 2026","note":"Led the seed of a defensive cybersecurity AI lab. Partnering at the idea.","rate":0,"src":"https://sequoiacap.com/article/partnering-with-corma-closing-the-defensive-cybersecurity-gap"},{"co":"Catalyst","round":"Series A · $30M · Oct 2026","note":"Automated trading tools for retail investors, in a bull market. Style drift.","rate":25,"src":"https://www.crowdfundinsider.com/2026/10/317222-ai-startup-catalyst-raises-30m-in-series-a-round-led-by-sequoia/"}]}]}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const rate=y=>y.deals.length?y.deals.reduce((a,d)=>a+d.rate,0)/y.deals.length:0;
+const fmt=r=>String(+r.toFixed(2));
+const sorted=f=>[...f.years].sort((a,b)=>a.year-b.year);
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)};
+const col=r=>r>=15?'var(--red)':r>=8?'var(--amb)':'var(--ok)';
+const appUrl=()=>/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
+const V={fund:SAMPLE[0].id,from:null,to:null};
+const fund=()=>SAMPLE.find(f=>f.id===V.fund)||SAMPLE[0];
+function years(){const f=fund();return sorted(f)}
+function shown(){return years().filter(y=>y.year>=V.from&&y.year<=V.to)}
+function fillYears(){
+const ys=years().map(y=>y.year);
+if(!ys.includes(V.from))V.from=ys[0];
+if(!ys.includes(V.to))V.to=ys[ys.length-1];
+const opts=ys.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+$('fromSel').innerHTML=opts;$('toSel').innerHTML=opts;
+$('fromSel').value=String(V.from);$('toSel').value=String(V.to);
+}
+function render(){
+const f=fund(),ys=shown();
+$('fundSel').value=f.id;
+$('board').innerHTML=SAMPLE.map(x=>'<button class="lb'+(x.id===f.id?' on':'')+'" data-fund="'+esc(x.id)+'" aria-pressed="'+(x.id===f.id)+'"><div class="fn">'+esc(x.name)+'</div><div class="ys num">'+sorted(x).map(y=>'<span>'+esc(y.year)+' <b>'+fmt(rate(y))+'%</b></span>').join('')+'</div></button>').join('');
+$('rates').innerHTML=ys.map(y=>{const r=rate(y);return '<div class="rc" data-year="'+esc(y.year)+'"><div class="rh"><div><div class="yr num">'+esc(y.year)+'</div><div class="meta">'+esc(y.label||'')+(y.label?' · ':'')+y.deals.length+' deal'+(y.deals.length===1?'':'s')+' led</div></div><div class="big num" data-score style="color:'+col(r)+'">'+fmt(r)+'%</div></div><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,r*4)+'%"></i></div><div class="meta">Stated thesis</div><p class="thesis">'+esc(y.thesis)+'</p><div class="meta">'+(safeUrl(y.src)?'<a href="'+esc(safeUrl(y.src))+'" target="_blank" rel="noopener">Thesis source</a>':'No source linked')+'</div></div>'}).join('');
+$('cmp').textContent=ys.length>1?esc(f.name)+': '+ys.map(y=>y.year+' '+fmt(rate(y))+'%').join(' → '):'';
+$('sched').innerHTML=ys.map((y,i)=>'<div class="sched"><div class="sh"><h2>Schedule '+String.fromCharCode(65+i)+' · <span class="num">'+esc(y.year)+'</span> '+esc(y.label||'')+'</h2><div class="meta num">Tax due: '+fmt(rate(y))+'%</div></div><div class="row head"><div>Company</div><div>Round (fund led)</div><div>Why this rate</div><div>Rate</div></div>'+y.deals.map(d=>'<div class="row"><div class="co">'+esc(d.co)+(safeUrl(d.src)?'<a href="'+esc(safeUrl(d.src))+'" target="_blank" rel="noopener">Receipt ↗</a>':'')+'</div><div class="rnd num">'+esc(d.round)+'</div><div class="note">'+esc(d.note)+'</div><div class="seg" role="img" aria-label="Rate for '+esc(d.co)+': '+d.rate+'%">'+[0,10,25].map(v=>'<span class="'+(d.rate===v?'on r'+v:'')+'" aria-hidden="true">'+v+'%</span>').join('')+'</div></div>').join('')+'</div>').join('');
+}
+$('fundSel').innerHTML=SAMPLE.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join('');
+function setFund(id){V.fund=id;V.from=null;V.to=null;fillYears();render()}
+$('fundSel').addEventListener('change',e=>setFund(e.target.value));
+$('fromSel').addEventListener('change',e=>{V.from=+e.target.value;if(V.to<V.from)V.to=V.from;fillYears();render()});
+$('toSel').addEventListener('change',e=>{V.to=+e.target.value;if(V.from>V.to)V.from=V.to;fillYears();render()});
+document.addEventListener('click',e=>{const t=e.target.closest('button[data-fund]');if(t)setFund(t.dataset.fund)});
+function summary(){const f=fund(),ys=shown();
+let t=f.name+' Thesis Tax: '+ys.map(y=>y.year+(y.label?' '+y.label.toLowerCase():'')+' '+fmt(rate(y))+'%').join(' · ');
+const bends=ys.map(y=>{const top=y.deals.filter(d=>d.rate===25).map(d=>d.co);return top.length?y.year+' style drift: '+top.join(', '):''}).filter(Boolean);
+if(bends.length)t+='\n'+bends.join('\n');
+t+='\nThesis test: 0% fits · 10% stretch · 25% style drift. Hand-scored from public deals. Judgment, not fact.';
+const u=appUrl();if(u)t+='\n'+u;return t}
+$('copy').onclick=async()=>{const txt=summary();try{await navigator.clipboard.writeText(txt);toast('Copied!')}catch(err){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}ta.remove();toast(ok?'Copied!':'Copy blocked here — select the text manually')}};
+$('post').onclick=()=>{window.open('https://x.com/intent/tweet?text='+encodeURIComponent(summary()),'_blank','noopener')};
+function card(){const f=fund(),ys=shown();const W=1200,H=675,c=document.createElement('canvas');c.width=W*2;c.height=H*2;const g=c.getContext('2d');g.scale(2,2);
+const F='"Inter Tight",system-ui,sans-serif',M='"IBM Plex Mono",ui-monospace,monospace';
+g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#141414';g.fillRect(0,0,W,10);
+g.font='600 18px '+M;g.fillStyle='#5a564f';g.fillText('FORM TT-1 · ANNUAL THESIS RETURN',60,62);
+g.fillStyle='#141414';g.font='800 76px '+F;g.fillText('Thesis Tax',60,140);
+g.font='400 26px '+F;g.fillStyle='#5a564f';g.fillText("What a VC's thesis costs them in a bull market.",60,182);
+g.strokeStyle='#141414';g.lineWidth=2;g.beginPath();g.moveTo(60,214);g.lineTo(W-60,214);g.stroke();
+g.fillStyle='#141414';g.font='800 40px '+F;g.fillText(f.name,60,272);
+const n=Math.max(1,Math.min(3,ys.length)),cw=(W-120)/n;
+ys.slice(-3).forEach((y,i)=>{const x=60+i*cw,r=rate(y);g.fillStyle='#5a564f';g.font='600 22px '+M;g.fillText(y.year+(y.label?' · '+y.label.toUpperCase():''),x,326);
+g.fillStyle=r>=15?'#c81e17':r>=8?'#9a5700':'#2f6b3a';g.font='700 112px '+M;g.fillText(fmt(r)+'%',x-4,450);
+g.fillStyle='#5a564f';g.font='400 20px '+F;g.fillText(y.deals.length+' deals led · '+y.deals.filter(d=>d.rate===25).length+' style drift',x,488)});
+g.strokeStyle='#dcd8cf';g.lineWidth=1;g.beginPath();g.moveTo(60,540);g.lineTo(W-60,540);g.stroke();
+g.fillStyle='#141414';g.font='600 20px '+F;g.fillText('0% fits thesis · 10% stretch · 25% style drift · Judgment, not fact. Receipts on every deal.',60,580);
+g.fillStyle='#5a564f';g.font='500 20px '+M;const u=appUrl().replace(/^https?:\/\//,'');g.fillText((u?u+'  ·  ':'')+'@SonOfClawDraws',60,630);
+g.save();g.translate(W-250,95);g.rotate(-0.07);g.strokeStyle='#c81e17';g.lineWidth=3;g.strokeRect(-12,-30,222,46);g.fillStyle='#c81e17';g.font='800 17px '+F;g.fillText('JUDGMENT, NOT FACT',-2,0);g.restore();
+return c}
+$('png').onclick=async()=>{try{await document.fonts.ready}catch(e){}const c=card();const url=c.toDataURL('image/png');const a=document.createElement('a');a.href=url;a.download='thesis-tax-'+fund().id+'.png';document.body.appendChild(a);a.click();a.remove();const p=$('preview');p.src=url;p.style.display='block';toast('Share card ready')};
+fillYears();render();
+}
+</script>
+<script>
+(function(){
+var F=JSON.parse(document.getElementById('eligible-funds').textContent);
+var SCORED={'Union Square Ventures':'usv'};
+var rs=document.getElementById('reqSel'),btn=document.getElementById('reqBtn'),hint=document.getElementById('hint'),tb=document.getElementById('thesisbox'),out=document.getElementById('reqOut'),sn=document.getElementById('scoredNote');
+F.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.name;rs.appendChild(o)});
+var cur=null;
+rs.addEventListener('change',function(){
+cur=F.find(function(f){return f.id===rs.value})||null;out.hidden=true;
+if(!cur){tb.hidden=true;sn.hidden=true;btn.disabled=true;hint.textContent='Pick a fund to turn this on.';return}
+document.getElementById('tq').textContent='\u201c'+(/^[a-z]/.test(cur.thesis)?'\u2026':'')+cur.thesis+(/[.!?]$/.test(cur.thesis)?'':'\u2026')+'\u201d';
+var a=document.getElementById('ts');a.href=cur.src;a.textContent=cur.src.replace(/^https?:\/\/(www\.)?/,'').slice(0,48);
+document.getElementById('tcov').textContent='Years covered: '+cur.firstYear+'\u2013'+cur.lastYear;tb.hidden=false;
+var scored=!!SCORED[cur.name];sn.hidden=!scored;btn.disabled=scored;
+hint.textContent=scored?'Already scored.':'Copies a short request you can share or send.';
+});
+btn.addEventListener('click',function(){
+if(!cur||btn.disabled)return;
+var txt='Thesis Tax request: please score '+cur.name+' against its own thesis.'+(appUrlSafe()?' '+appUrlSafe():'');
+function done(ok){out.hidden=false;out.textContent=(ok?'Copied: ':'Copy this: ')+txt;if(ok)toast('Request copied!')}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}else done(false);
+});
+function appUrlSafe(){return /^https?:/.test(location.protocol)?location.origin+location.pathname:''}
+var toast=function(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},1800)};
+})();
+</script>
+
+</body>
+</html>
