@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandate Checker · Thesis Tax</title>
+<meta name="claude:search" content="Mandate Checker is a tool for limited partners (LPs) that checks a venture fund's deals against the investment limits in its fund agreement. You enter the mandate, such as allowed stages, sectors, regions, maximum first check, concentration cap and an opportunistic basket, then list the deals; every deal that breaks a rule is flagged and the basket use is totalled. It looks like a crisp compliance report in black, white and red. Also known as an LPA restriction checker or style drift monitor.">
+<meta name="description" content="Check a VC fund's deals against its LPA limits: stage, sector, region, check size, concentration and basket. Every breach flagged.">
+<meta property="og:title" content="Mandate Checker">
+<meta property="og:description" content="Check a VC fund's deals against the limits its investors signed up for. Every breach flagged.">
+<meta property="og:url" content="https://sonofclawdraws-max.github.io/thesis-tax/mandate/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f2f2f2);--sub:light-dark(#5a564f,#b0aba3);--line:light-dark(#dcd8cf,#33312d);--card:light-dark(#f7f5f0,#1a1917);--red:light-dark(#c81e17,#ff5a4e);--amb:light-dark(#8a4f00,#ffb547);--ambbg:light-dark(#fff1d6,#3a2a08);--ok:light-dark(#2f6b3a,#7fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:600}
+input,textarea,select{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);width:100%;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.solid{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:3px solid var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:28px 0 20px}
+h1{margin:0;font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;letter-spacing:-1.5px}
+.tag{margin:8px 0 0;color:var(--sub);font-size:17px;max-width:62ch}
+.back{font-size:15px;color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
+</style>
+<header><div class="wrap top">
+<div><h1>Mandate Checker</h1><p class="tag">Check a venture fund's deals against the limits its investors signed up for: stage, sector, region, check size, concentration and the opportunistic basket.</p></div>
+<a class="back" href="../">← Thesis Tax</a>
+</div></header>
+
+<style>
+.verdict{padding:22px 0 6px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.verdict h2{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15}
+.verdict .fund{color:var(--sub);font-size:15px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;padding:14px 0 20px}
+.box{border:2px solid var(--ink);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:6px}
+.box b{font-size:clamp(38px,7vw,56px);line-height:1;font-weight:700}
+.box span{color:var(--sub);font-size:14px}
+.meter{height:10px;background:var(--line);position:relative;margin-top:4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok)}
+.meter.over i{background:var(--red)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:12px;background:var(--line);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.bar .c{text-align:right;color:var(--sub);font-size:13px}
+.sample{font-size:13px;color:var(--sub);margin:12px 0 0}
+.banner{background:var(--ambbg);color:var(--amb);padding:10px 14px;font-size:14px;font-weight:600;margin-top:16px}
+</style>
+<main class="wrap">
+<div id="shared" class="banner" hidden>Loaded from a shared link. Changes you make stay in your browser only.</div>
+<section aria-labelledby="vh">
+<div class="verdict"><h2 id="vh"></h2><span class="fund" id="vFund"></span></div>
+<div class="score">
+<div class="box"><b class="num" id="sComp"></b><span>of deals fully inside the mandate</span></div>
+<div class="box"><b class="num" id="sBreach" style="color:var(--red)"></b><span id="sBreachL">deals that break a hard limit</span></div>
+<div class="box"><b class="num" id="sBasket"></b><span id="sBasketL"></span><div class="meter" id="sMeter" hidden><i></i></div></div>
+</div>
+<div class="bars" id="bars" aria-label="Deals flagged by rule"></div>
+<p class="sample" id="sampleNote">Sample data: “Example Seed Fund I” is fictional, made up to show how the checker works. Tap “Start blank” to enter a real fund.</p>
+</section>
+
+<style>
+.sec{border-top:3px solid var(--ink);margin-top:28px;padding:18px 0}
+.sec h2{margin:0 0 4px;font-size:26px;line-height:1.1}
+.sec>p{margin:0 0 14px;color:var(--sub);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:2px solid var(--line);padding:0 14px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<section class="sec" aria-labelledby="mh">
+<h2 id="mh">1 · The mandate</h2>
+<p>Copy the limits from the fund's LPA, side letter or fundraising deck. Leave a field blank to skip that rule.</p>
+<div class="grid">
+<label>Fund name<input id="mName" autocomplete="off"></label>
+<label>Fund size <small>$ millions</small><input id="mSize" class="num" inputmode="decimal"></label>
+<label>Max first check <small>$ millions</small><input id="mCheck" class="num" inputmode="decimal"></label>
+<label>Max in one company <small>% of fund, all checks combined</small><input id="mConc" class="num" inputmode="decimal"></label>
+<label>Allowed sectors <small>comma separated</small><input id="mSect" autocomplete="off"></label>
+<label>Allowed regions <small>comma separated</small><input id="mGeo" autocomplete="off"></label>
+<label>Opportunistic basket <small>% of fund allowed outside stage, sector or region</small><input id="mBasket" class="num" inputmode="decimal"></label>
+</div>
+<div style="padding-top:14px"><div style="font-size:14px;font-weight:600;margin-bottom:6px">Allowed stages for first checks <span style="font-weight:400;color:var(--sub)">· follow-ons are exempt</span></div><div class="chips" id="mStages" role="group" aria-label="Allowed stages"></div></div>
+</section>
+
+<style>
+.deal{display:grid;grid-template-columns:minmax(0,1.2fr) 52px 84px 84px minmax(0,1fr) 72px 72px minmax(0,2fr) 88px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.deal.head{font-size:13px;color:var(--sub);border-bottom:2px solid var(--ink);padding:6px 0}
+.deal .co{font-weight:700;overflow-wrap:anywhere}
+.deal .ty{font-size:13px;color:var(--sub)}
+.flag{display:inline-block;background:var(--red);color:light-dark(#fff,#111);font-size:12px;font-weight:700;padding:3px 7px;margin:2px 4px 2px 0;line-height:1.3}
+.flag.bk{background:var(--ambbg);color:var(--amb);outline:1.5px solid var(--amb);outline-offset:-1.5px}
+.okk{color:var(--ok);font-weight:700;font-size:14px}
+.acts{display:flex;justify-content:flex-end}
+.ib{border:0;background:none;padding:0;min-height:44px;min-width:44px;color:var(--sub);font-size:14px;text-decoration:underline}
+.ib.x{font-size:22px;text-decoration:none}
+.meta{display:none}
+@media(max-width:820px){
+.deal{grid-template-columns:minmax(0,1fr) 88px;gap:2px 10px;padding:12px 0}
+.deal.head{display:none}
+.deal>.c{display:none}
+.deal .meta{display:block;grid-column:1/-1;color:var(--sub);font-size:14px}
+.deal .res{grid-column:1/-1;padding-top:4px}
+.deal .acts{grid-row:1;grid-column:2}
+}
+.editing{background:var(--ambbg)}
+form.add{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 0 8px}
+@media(max-width:600px){form.add{grid-template-columns:repeat(2,minmax(0,1fr))}form.add [name=co]{grid-column:1/-1}}
+form.add .fbtns{align-items:stretch}form.add .fbtns button{flex:1}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap}
+details{border:1.5px solid var(--line);padding:12px 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+textarea{min-height:130px;font-size:14px;font-family:'IBM Plex Mono',ui-monospace,monospace}
+.hint{font-size:14px;color:var(--sub);margin:8px 0}
+</style>
+<section class="sec" aria-labelledby="dh">
+<h2 id="dh">2 · The deals</h2>
+<p>Every check the fund has made or announced. Enter the fund's own check, not the whole round. A company that appears again as a follow-on counts toward its concentration total.</p>
+<div class="chips" id="filt" role="group" aria-label="Show deals" style="margin-bottom:12px"><button type="button" class="chip" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="bad" aria-pressed="false">Breaks</button><button type="button" class="chip" data-f="bk" aria-pressed="false">In basket</button><button type="button" class="chip" data-f="ok" aria-pressed="false">Inside</button></div>
+<div class="deal head" aria-hidden="true"><div>Company</div><div>Year</div><div>Type</div><div>Stage</div><div>Sector</div><div>Region</div><div>Check</div><div>Result</div><div></div></div>
+<div id="deals"></div>
+<form class="add" id="addForm" autocomplete="off">
+<input name="co" placeholder="Company" required aria-label="Company">
+<input name="yr" placeholder="Year" class="num" inputmode="numeric" aria-label="Year">
+<select name="ty" aria-label="Check type"><option>First check</option><option>Follow-on</option></select>
+<select name="st" aria-label="Stage"></select>
+<input name="sec" placeholder="Sector" aria-label="Sector" list="secList">
+<input name="geo" placeholder="Region" aria-label="Region" list="geoList">
+<input name="chk" placeholder="Check $M" class="num" inputmode="decimal" aria-label="Check in $ millions">
+<div class="fbtns"><button class="solid" id="addBtn">Add deal</button><button type="button" id="cancelEdit" hidden>Cancel</button></div>
+</form>
+<datalist id="secList"></datalist><datalist id="geoList"></datalist>
+<details><summary>Paste many deals at once</summary>
+<p class="hint">One deal per line: company, year, stage, sector, region, check in $M, and optionally “follow-on”. Copy rows straight from a spreadsheet, or type them with commas. A header row is skipped.</p>
+<textarea id="bulk" placeholder="Acme Robotics, 2025, Seed, Robotics, US, 2.5&#10;Acme Robotics, 2026, Series A, Robotics, US, 4, follow-on"></textarea>
+<div style="padding-top:8px"><button class="solid" id="bulkBtn">Add these deals</button></div>
+</details>
+</section>
+
+<style>
+.sec .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.how div{border-top:2px solid var(--ink);padding-top:10px}
+.how b{display:block;font-size:17px;margin-bottom:4px}
+.how p{margin:0;color:var(--sub);font-size:15px}
+</style>
+<style>
+.qs{margin:0;padding:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qs li::before{content:counter(q);font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--red)}
+.qs .none{color:var(--ok);font-weight:700;display:block}
+</style>
+<section class="sec" aria-labelledby="qh">
+<h2 id="qh">3 · Questions for the GP</h2>
+<p>Written from the flags above. Paste them into your next LP update request or bring them to the annual meeting.</p>
+<ol class="qs" id="qs"></ol>
+<div style="padding-top:12px"><button id="copyQ">Copy questions</button></div>
+</section>
+
+<section class="sec" aria-labelledby="hh">
+<h2 id="hh">How each rule is tested</h2>
+<div class="how">
+<div><b>Stage and check size</b><p>Apply to first checks only. Follow-ons into an existing company are exempt, as most fund agreements allow.</p></div>
+<div><b>Sector and region</b><p>Matched against your allowed lists, ignoring capitals. Apply to every check.</p></div>
+<div><b>Concentration</b><p>Adds up every check into the same company and compares the total with the fund size.</p></div>
+<div><b>Basket</b><p>Deals whose only issue is stage, sector or region draw on the basket, oldest first. Once it is used up, later ones become breaches. A deal that also breaks check size or concentration is a breach either way.</p></div>
+</div>
+</section>
+
+<style>
+.foot{border-top:3px solid var(--ink);margin-top:24px;padding:18px 0 40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot p{flex:1 1 100%;margin:0;font-size:14px;color:var(--sub);max-width:80ch}
+#toast span{white-space:nowrap}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;font-weight:600;display:none;z-index:9;align-items:center;gap:10px;max-width:calc(100vw - 32px)}
+#toast button{min-height:36px;border-color:var(--bg);background:var(--ink);color:var(--bg);padding:0 12px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header .back,.foot button,#copyQ,form.add,details,#toast,.acts,.banner,#sampleNote,.chips button[aria-pressed=false]{display:none!important}body{font-size:11pt}.box,.deal,.qs li,.how div{break-inside:avoid}.sec{break-before:auto}input{border:0;padding:0;min-height:0}}
+</style>
+<div class="foot">
+<button id="copy">Copy findings</button><button id="csv">Download CSV</button><button id="share">Copy share link</button><button id="print">Print report</button><button id="clear">Start blank</button><button id="reset">Load sample</button>
+<p>The checker only tests what you enter. It can't see private side letters, approved exceptions or recycled capital, so treat each flag as a question for the GP, not a verdict. Your data stays in this browser unless you copy a share link.</p>
+<p>Made by <a href="https://sonofclawdraws.com" target="_blank" rel="noopener">CLAW</a> · part of <a href="../">Thesis Tax</a></p>
+</div>
+</main>
+<div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastU" hidden>Undo</button></div>
+
+<script>
+{
+const STAGES=['Pre-seed','Seed','Series A','Series B','Series C+'];
+const RULES=['Stage','Check','Sector','Region','Concentration','Basket'];
+const SAMPLE={m:{name:'Example Seed Fund I',size:'60',check:'3',conc:'8',sect:'Fintech, Developer tools, Health',geo:'US, Canada',basket:'10',stages:['Pre-seed','Seed']},d:[
+['Ledgerly',2023,'F','Seed','Fintech','US',2],
+['Patchwork',2023,'F','Pre-seed','Developer tools','Canada',1],
+['Corvid Care',2024,'F','Seed','Health','US',2.5],
+['Bolt Mesh',2024,'F','Seed','Developer tools','UK',1.5],
+['Ledgerly',2024,'O','Series A','Fintech','US',2.5],
+['Glow AI',2025,'F','Series A','AI apps','US',6],
+['Tally Pay',2025,'F','Seed','Fintech','US',3],
+['Northwind Health',2025,'F','Seed','Health','US',1.75],
+['Corvid Care',2025,'O','Series A','Health','US',2.5],
+['Sparkline Labs',2026,'F','Series B','AI infrastructure','US',8]]};
+const KEY='mandateChecker.v2';
+let n=0;const nid=()=>'d'+Date.now().toString(36)+(n++);
+const blankM=()=>({name:'',size:'',check:'',conc:'',sect:'',geo:'',basket:'',stages:[]});
+const fromSample=()=>({m:{...SAMPLE.m,stages:[...SAMPLE.m.stages]},d:SAMPLE.d.map(r=>({id:nid(),co:r[0],yr:String(r[1]),ty:r[2]==='O'?'Follow-on':'First check',st:r[3],sec:r[4],geo:r[5],chk:r[6]})),sample:true});
+const clean=o=>{if(!o||typeof o!=='object'||!o.m||!Array.isArray(o.d))return null;const m={...blankM(),...o.m};m.stages=Array.isArray(m.stages)?m.stages.filter(s=>STAGES.includes(s)):[];
+['name','size','check','conc','sect','geo','basket'].forEach(k=>m[k]=String(m[k]??'').slice(0,300));
+return{m,d:o.d.slice(0,2000).map(d=>({id:nid(),co:String(d.co??'').slice(0,120),yr:String(d.yr??'').slice(0,8),ty:d.ty==='Follow-on'?'Follow-on':'First check',st:STAGES.includes(d.st)?d.st:'Seed',sec:String(d.sec??'').slice(0,80),geo:String(d.geo??'').slice(0,80),chk:typeof d.chk==='number'&&isFinite(d.chk)?d.chk:''})),sample:!!o.sample}};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+let S=null,fromLink=false;
+if(location.hash.startsWith('#s=')){try{S=clean(dec(location.hash.slice(3)));fromLink=!!S}catch(e){}}
+if(!S){try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}}
+if(!S)S=fromSample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=x=>document.getElementById(x);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=s=>String(s||'').split(/[,;]/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+const num=v=>{if(v===''||v==null)return null;if(typeof v==='number')return isFinite(v)&&v>=0?v:null;let t=String(v).toLowerCase().replace(/[$,%\s]|usd/g,''),k=1;
+const u=t.match(/(k|m|mm|mn|b|bn)$/);if(u){t=t.slice(0,-u[1].length);k={k:.001,m:1,mm:1,mn:1,b:1000,bn:1000}[u[1]]}
+let x=parseFloat(t);if(!isFinite(x)||x<0)return null;x*=k;if(!u&&x>=10000)x/=1e6;return Math.round(x*1e4)/1e4};
+const money=x=>x==null||x===''?'':'$'+(Math.round(x*100)/100)+'M';
+const key=s=>String(s).trim().toLowerCase();
+let undoFn=null;
+const toast=(t,u)=>{const e=$('toast');$('toastT').textContent=t;undoFn=u||null;$('toastU').hidden=!u;e.style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.display='none';undoFn=null},u?6000:2000)};
+$('toastU').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('toast').style.display='none'};
+
+function analyse(){
+const m=S.m,sects=list(m.sect),geos=list(m.geo),cap=num(m.check),size=num(m.size),conc=num(m.conc),basket=num(m.basket);
+const tot={};S.d.forEach(d=>{const c=num(d.chk);if(c!=null)tot[key(d.co)]=(tot[key(d.co)]||0)+c});
+const rows=S.d.map(d=>{const f=[],c=num(d.chk),first=d.ty!=='Follow-on';
+if(first&&m.stages.length&&!m.stages.includes(d.st))f.push({r:'Stage',t:d.st,soft:true});
+if(sects.length&&!sects.includes(key(d.sec)))f.push({r:'Sector',t:d.sec||'blank',soft:true});
+if(geos.length&&!geos.includes(key(d.geo)))f.push({r:'Region',t:d.geo||'blank',soft:true});
+if(first&&cap!=null&&c!=null&&c>cap)f.push({r:'Check',t:`${money(c)} > ${money(cap)} cap`});
+if(size&&conc!=null){const p=(tot[key(d.co)]||0)/size*100;if(p>conc+1e-9)f.push({r:'Concentration',t:`${p.toFixed(1)}% of fund`})}
+return{d,f,c}});
+// basket: deals whose only problems are soft use the basket, in date order
+let used=0,limit=basket!=null&&size?basket/100*size:null;
+rows.map((x,i)=>[x,i]).sort((a,b)=>(parseInt(a[0].d.yr)||0)-(parseInt(b[0].d.yr)||0)||a[1]-b[1]).forEach(([x])=>{
+const soft=x.f.filter(f=>f.soft);if(!soft.length)return;const hard=x.f.some(f=>!f.soft);
+if(limit==null||hard){x.f.forEach(f=>{if(f.soft)f.hardNow=true});return}
+used+=x.c||0;if(used>limit+1e-9){x.f.forEach(f=>{if(f.soft)f.hardNow=true});x.f.push({r:'Basket',t:'used up'})}else x.basket=true});
+rows.forEach(x=>{x.hard=x.f.some(f=>!f.soft||f.hardNow);x.clean=!x.f.length});
+return{rows,used,limit,size,basket}}
+
+function questions(A){const m=S.m,q=[],by=r=>A.rows.filter(x=>x.f.some(f=>f.r===r));
+const names=a=>{const u=[...new Set(a.map(x=>x.d.co))];return u.length>3?u.slice(0,3).join(', ')+` and ${u.length-3} more`:u.length>1?u.slice(0,-1).join(', ')+' and '+u.at(-1):u[0]};
+let a=by('Stage').filter(x=>x.hard);if(a.length)q.push(`${names(a)}: the fund's first checks are limited to ${m.stages.length>1?m.stages.slice(0,-1).join(', ')+' and '+m.stages.at(-1):m.stages[0]}. Was LPAC approval given to make first checks at a stage outside the mandate?`);
+a=by('Check');if(a.length)q.push(`${names(a)}: the first check is above the $${num(m.check)}M cap. Was a waiver or LPAC consent obtained, and how was the larger check sized?`);
+a=by('Sector').filter(x=>x.hard);if(a.length)q.push(`${names(a)}: outside the stated sectors (${m.sect}). How does this fit the strategy we invested in, and is the thesis changing?`);
+a=by('Region').filter(x=>x.hard);if(a.length)q.push(`${names(a)}: outside the allowed regions (${m.geo}). Was this approved, and does the team have coverage there?`);
+a=by('Concentration');if(a.length){const u=[...new Set(a.map(x=>x.d.co))];q.push(`${names(a)}: total exposure is above ${num(m.conc)}% of the fund per company. What is the reserve plan for ${u.length>1?'these companies':'this company'}, and is more follow-on capital planned?`)}
+a=A.rows.filter(x=>x.basket&&!x.hard);if(a.length&&A.limit!=null)q.push(`${names(a)}: counted against the opportunistic basket (${(A.used/A.size*100).toFixed(1)}% of ${A.basket}% used). Please confirm the GP's own basket tally matches.`);
+a=by('Basket');if(a.length)q.push(`${names(a)}: made after the opportunistic basket appears to be used up. How were these approved?`);
+return q}
+
+function render(){
+const m=S.m;
+for(const k of ['name','size','check','conc','sect','geo','basket']){const el=$('m'+k[0].toUpperCase()+k.slice(1));if(document.activeElement!==el)el.value=m[k]}
+$('mStages').innerHTML=STAGES.map(s=>`<button type="button" class="chip" data-st="${s}" aria-pressed="${m.stages.includes(s)}">${s}</button>`).join('');
+const A=analyse(),R=A.rows,N=R.length,bad=R.filter(r=>r.hard).length,ok=R.filter(r=>r.clean).length,inB=R.filter(r=>r.basket&&!r.hard).length;
+const V=R.filter(r=>filt==='all'||(filt==='bad'&&r.hard)||(filt==='bk'&&r.basket&&!r.hard)||(filt==='ok'&&r.clean));
+document.querySelectorAll('#filt [data-f]').forEach(b=>{const c={all:N,bad:bad,bk:inB,ok:ok}[b.dataset.f];b.setAttribute('aria-pressed',b.dataset.f===filt);b.textContent={all:'All',bad:'Breaks',bk:'In basket',ok:'Inside'}[b.dataset.f]+' '+c});
+$('deals').innerHTML=!N?'<p style="color:var(--sub);padding:14px 0">No deals yet. Add them below, or paste a list from a spreadsheet.</p>':!V.length?'<p style="color:var(--sub);padding:14px 0">No deals in this view.</p>':V.map(({d,f,hard,basket})=>{const amber=basket&&!hard;
+const tag=f.length?f.map(x=>`<span class="flag${amber?' bk':''}">${esc(x.r)} · ${esc(x.t)}</span>`).join('')+(amber?'<span class="flag bk">Within basket</span>':''):'<span class="okk">Inside mandate</span>';
+return`<div class="deal${editing===d.id?' editing':''}"><div class="co">${esc(d.co)}</div><div class="c num">${esc(d.yr)}</div><div class="c ty">${esc(d.ty)}</div><div class="c">${esc(d.st)}</div><div class="c">${esc(d.sec)}</div><div class="c">${esc(d.geo)}</div><div class="c num">${money(d.chk)}</div>
+<div class="meta">${[d.yr,d.ty,d.st,d.sec,d.geo,money(d.chk)].filter(Boolean).map(esc).join(' · ')}</div><div class="res">${tag}</div>
+<div class="acts"><button class="ib" data-edit="${d.id}" aria-label="Edit ${esc(d.co)}">Edit</button><button class="ib x" data-del="${d.id}" aria-label="Remove ${esc(d.co)}">×</button></div></div>`}).join('');
+$('vFund').textContent=m.name?m.name+(num(m.size)?` · ${money(num(m.size))} fund`:''):'';
+$('vh').textContent=!N?'Add deals to run the check':bad===0?(inB?'Inside the mandate, with basket use':'Inside the mandate'):bad===1?'1 deal breaks the mandate':`${bad} deals break the mandate`;
+$('sComp').textContent=N?Math.round(ok/N*100)+'%':'–';
+$('sBreach').textContent=N?`${bad}/${N}`:'–';
+if(A.limit!=null){const p=A.used/A.size*100;$('sBasket').textContent=p.toFixed(1)+'%';$('sBasketL').textContent=`of the fund sits in the opportunistic basket, out of ${A.basket}% allowed`;$('sMeter').hidden=false;$('sMeter').className='meter'+(A.used>A.limit+1e-9?' over':'');$('sMeter').firstChild.style.width=Math.min(100,A.used/A.limit*100)+'%'}
+else{$('sBasket').textContent='–';$('sBasketL').textContent=num(m.basket)!=null?'Enter the fund size to measure the basket':'No opportunistic basket set';$('sMeter').hidden=true}
+$('bars').innerHTML=RULES.filter(r=>r!=='Basket'||A.limit!=null).map(r=>{const c=R.filter(x=>x.f.some(y=>y.r===r)).length;return`<div class="bar"><div>${r}</div><div class="t" aria-hidden="true"><i style="width:${N?c/N*100:0}%"></i></div><div class="c num">${c} of ${N}</div></div>`}).join('');
+const Q=questions(A);$('qs').innerHTML=Q.length?Q.map(q=>`<li><span>${esc(q)}</span></li>`).join(''):`<li style="grid-template-columns:1fr"><span class="none">${N?'No questions: every deal is inside the mandate.':'Add deals to generate questions.'}</span></li>`;
+$('sampleNote').hidden=!S.sample;
+const uniq=(a)=>[...new Set(a.filter(Boolean))];
+$('secList').innerHTML=uniq([...m.sect.split(/[,;]/).map(s=>s.trim()),...S.d.map(d=>d.sec)]).map(s=>`<option value="${esc(s)}">`).join('');
+$('geoList').innerHTML=uniq([...m.geo.split(/[,;]/).map(s=>s.trim()),...S.d.map(d=>d.geo)]).map(s=>`<option value="${esc(s)}">`).join('');
+if(!fromLink)save()}
+
+const F=$('addForm');F.st.innerHTML=STAGES.map(s=>`<option>${s}</option>`).join('');
+let editing=null,filt='all';
+const touch=()=>{S.sample=false;if(fromLink){fromLink=false;history.replaceState(null,'',location.pathname)}};
+for(const k of ['name','size','check','conc','sect','geo','basket'])$('m'+k[0].toUpperCase()+k.slice(1)).addEventListener('input',e=>{S.m[k]=e.target.value;touch();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.f){filt=b.dataset.f;render();document.querySelector(`[data-f="${filt}"]`)?.focus();return}
+if(b.dataset.st){const s=b.dataset.st,a=S.m.stages;S.m.stages=a.includes(s)?a.filter(x=>x!==s):[...a,s];touch();render();document.querySelector(`[data-st="${s}"]`)?.focus()}
+else if(b.dataset.del){const i=S.d.findIndex(d=>d.id===b.dataset.del);if(i<0)return;const [gone]=S.d.splice(i,1);if(editing===gone.id)stopEdit();touch();render();toast(`Removed ${gone.co}`,()=>{S.d.splice(i,0,gone);render()})}
+else if(b.dataset.edit){const d=S.d.find(x=>x.id===b.dataset.edit);if(!d)return;editing=d.id;F.co.value=d.co;F.yr.value=d.yr;F.ty.value=d.ty;F.st.value=d.st;F.sec.value=d.sec;F.geo.value=d.geo;F.chk.value=d.chk;$('addBtn').textContent='Save changes';$('cancelEdit').hidden=false;render();F.scrollIntoView({block:'center',behavior:'smooth'});F.co.focus()}});
+function stopEdit(){editing=null;F.reset();$('addBtn').textContent='Add deal';$('cancelEdit').hidden=true}
+$('cancelEdit').onclick=()=>{stopEdit();render()};
+F.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(F));if(!v.co.trim())return;
+const rec={co:v.co.trim(),yr:v.yr.trim(),ty:v.ty,st:v.st,sec:v.sec.trim(),geo:v.geo.trim(),chk:num(v.chk)??''};
+if(editing){const d=S.d.find(x=>x.id===editing);if(d)Object.assign(d,rec);toast(`Saved ${rec.co}`);stopEdit()}else{S.d.push({id:nid(),...rec});toast(`Added ${rec.co}`);F.reset();F.co.focus()}
+touch();render()});
+const normStage=s=>{s=key(s).replace(/series\s*/,'');if(/^pre/.test(s))return'Pre-seed';if(/^seed/.test(s)||s==='angel')return'Seed';if(/^a(\W|\d|$)/.test(s))return'Series A';if(/^b(\W|\d|$)/.test(s))return'Series B';if(/^(c|d|e|f|growth|late)/.test(s))return'Series C+';return null};
+$('bulkBtn').onclick=()=>{let k=0,skip=0;const add=[];$('bulk').value.split(/\r?\n/).forEach(l=>{const p=(l.includes('\t')?l.split('\t'):l.split(',')).map(x=>x.trim().replace(/^"|"$/g,''));if(!p[0])return;
+if(/^company$/i.test(p[0])){return}const st=normStage(p[2]);if(!st){skip++;return}
+add.push({id:nid(),co:p[0],yr:p[1]||'',ty:/follow/i.test(p[6]||'')?'Follow-on':'First check',st,sec:p[3]||'',geo:p[4]||'',chk:num(p[5])??''});k++});
+if(k){S.d.push(...add);touch();$('bulk').value='';render()}
+toast(k?`Added ${k} deal${k>1?'s':''}${skip?`, skipped ${skip} with an unknown stage`:''}`:skip?`Skipped ${skip}: stage not recognised`:'Nothing to add')};
+$('clear').onclick=()=>{const old=S;S={m:blankM(),d:[],sample:false};stopEdit();touch();render();$('mName').focus();toast('Blank form ready',()=>{S=old;render()})};
+$('reset').onclick=()=>{const old=S;S=fromSample();stopEdit();touch();S.sample=true;render();scrollTo({top:0,behavior:'smooth'});toast('Sample loaded',()=>{S=old;render()})};
+const findings=()=>{const A=analyse(),R=A.rows,m=S.m,bad=R.filter(r=>r.hard);
+let t=`${m.name||'Fund'}: mandate check\n${R.filter(r=>r.clean).length} of ${R.length} deals fully inside the mandate; ${bad.length} break a hard limit.\n`;
+if(A.limit!=null)t+=`Opportunistic basket: ${(A.used/A.size*100).toFixed(1)}% of the fund used, out of ${A.basket}% allowed.\n`;
+R.filter(r=>r.f.length).forEach(r=>t+=`- ${r.d.co} (${[r.d.yr,r.d.ty].filter(Boolean).join(', ')}): ${r.f.map(x=>x.r+': '+x.t).join('; ')}${r.basket&&!r.hard?' [within basket]':''}\n`);
+const Q=questions(A);if(Q.length)t+='\nQuestions for the GP:\n'+Q.map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n';
+return t+'\nFlags are questions for the GP, not verdicts. Mandate Checker by CLAW: https://sonofclawdraws-max.github.io/thesis-tax/mandate/'};
+const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(err){window.prompt?prompt('Copy this:',t):toast('Copy blocked here')}};
+$('copy').onclick=()=>copy(findings(),'Findings copied');
+$('copyQ').onclick=()=>{const Q=questions(analyse());copy(Q.length?`Questions for the GP${S.m.name?' of '+S.m.name:''}:\n`+Q.map((x,i)=>`${i+1}. ${x}`).join('\n'):'No questions: every deal is inside the mandate.','Questions copied')};
+$('share').onclick=()=>{const url=location.origin+location.pathname+'#s='+enc({m:S.m,d:S.d.map(({id,...r})=>r)});copy(url,url.length>6000?'Link copied (long: works best under 200 deals)':'Share link copied')};
+$('csv').onclick=()=>{const A=analyse(),q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+const rows=[['Company','Year','Type','Stage','Sector','Region','Check $M','Result','Flags'],...A.rows.map(r=>[r.d.co,r.d.yr,r.d.ty,r.d.st,r.d.sec,r.d.geo,r.d.chk,r.clean?'Inside mandate':r.hard?'Breach':'Within basket',r.f.map(x=>x.r+': '+x.t).join('; ')])];
+const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download=(S.m.name||'fund').replace(/[^\w-]+/g,'-')+'-mandate-check.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSV downloaded')};
+$('print').onclick=()=>{try{window.print()}catch(e){toast('Printing is blocked here')}};
+if(fromLink)$('shared').hidden=false;
+render();
+}
+</script>
+</body>
+</html>
