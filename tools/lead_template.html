@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founder to Leader · Find who will lead your round</title>
+<meta name="claude:search" content="Founder to Leader helps startup founders find the venture investor most likely to lead their round. A founder picks their stage, sector, region and raise size, and funds are ranked by the rounds they actually led, with a receipt for every deal, not by what their websites claim. It looks like a crisp black, white and red ranked shortlist. Also known as an investor matcher or lead investor finder.">
+<meta name="description" content="Find the investor who will lead your round. Funds ranked by the rounds they actually led, with a receipt on every deal.">
+<meta property="og:title" content="Founder to Leader">
+<meta property="og:description" content="Find who will lead your round, ranked by what funds actually led, not what their websites say.">
+<meta property="og:url" content="https://sonofclawdraws-max.github.io/thesis-tax/lead/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f2f2f2);--sub:light-dark(#5a564f,#b0aba3);--line:light-dark(#dcd8cf,#33312d);--card:light-dark(#f7f5f0,#1a1917);--red:light-dark(#c81e17,#ff5a4e);--amb:light-dark(#8a4f00,#ffb547);--ambbg:light-dark(#fff1d6,#3a2a08);--ok:light-dark(#2f6b3a,#7fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:600}
+input,select{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);width:100%;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:3px solid var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:28px 0 20px}
+h1{margin:0;font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;letter-spacing:-1.5px}
+h1 span{color:var(--red)}
+.tag{margin:8px 0 0;color:var(--sub);font-size:17px;max-width:60ch}
+.back{font-size:15px;color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
+</style>
+<header><div class="wrap top">
+<div><h1>Founder <span>→</span> Leader</h1><p class="tag">Find the investor who will lead your round, ranked by the rounds funds actually led, not what their websites say.</p></div>
+<a class="back" href="../">Thesis Tax →</a>
+</div></header>
+
+<style>
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:22px 0 8px}
+@media(max-width:700px){.ask{grid-template-columns:1fr 1fr}.ask .full{grid-column:1/-1}}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--sub)}
+.secs{padding:8px 0 4px}
+.secs .lab{font-size:14px;font-weight:600;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:2px solid var(--line);padding:0 14px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<main class="wrap">
+<section aria-labelledby="ah">
+<h2 id="ah" style="position:absolute;left:-9999px">Your round</h2>
+<div class="ask">
+<label>Stage you're raising<select id="qStage"><option value="pre">Pre-seed</option><option value="seed">Seed</option><option value="a">Series A</option><option value="b">Series B</option><option value="c">Series C or later</option></select></label>
+<label>Where you're based<select id="qReg"><option>US</option><option>Europe</option><option>India</option><option>Asia & Pacific</option><option>Africa & LatAm</option></select></label>
+<label class="full">Raise size <small>$ millions, optional</small><input id="qAmt" class="num" inputmode="decimal" placeholder="e.g. 3"></label>
+</div>
+<div class="secs"><div class="lab">What you build <span style="font-weight:400;color:var(--sub)">· pick up to 3</span></div><div class="chips" id="qSec" role="group" aria-label="Sectors"></div></div>
+</section>
+
+<style>
+.res{padding:24px 0 8px}
+.res h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15}
+.res .sub{color:var(--sub);margin:6px 0 0;font-size:15px}
+.fund{border-top:2px solid var(--ink);padding:16px 0;display:grid;grid-template-columns:44px minmax(0,1fr) 120px;gap:6px 14px;align-items:start}
+.fund .rk{font-size:28px;font-weight:700;line-height:1}
+.fund h3{margin:0;font-size:22px;line-height:1.2}
+.fund .why{margin:4px 0 8px;color:var(--sub);font-size:15px}
+.mt{text-align:right}
+.mt b{display:block;font-size:30px;line-height:1}
+.mt span{font-size:12px;color:var(--sub)}
+.mbar{height:8px;background:var(--line);margin-top:6px;position:relative}.mbar i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.bd{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;margin:0 6px 6px 0;border:1.5px solid var(--ink)}
+.bd.hot{background:var(--red);border-color:var(--red);color:light-dark(#fff,#111)}
+.bd.soft{border-color:var(--line);color:var(--sub)}
+.rc{list-style:none;margin:0;padding:0;font-size:14px}
+.rc li{padding:4px 0;border-bottom:1px solid var(--line)}
+.rc b{font-weight:700}
+.links{font-size:14px;margin-top:8px}
+@media(max-width:640px){.fund{grid-template-columns:34px minmax(0,1fr)}.mt{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}.mt b{font-size:22px}.mbar{display:none}}
+.quiet{border-top:3px solid var(--ink);margin-top:20px;padding-top:14px}
+.quiet h2{font-size:22px;margin:0 0 4px}
+.quiet p{margin:0 0 10px;color:var(--sub);font-size:15px}
+.ql{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 20px}
+.ql li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.empty{padding:16px 0;color:var(--sub)}
+</style>
+<section class="res" aria-live="polite">
+<h2 id="rh"></h2><p class="sub" id="rs"></p>
+<div id="list"></div>
+<div class="quiet" id="quietBox"><h2>Went quiet in your space</h2><p>Led deals like yours in 2021, but none in 2026. Worth a check before you pitch.</p><ul class="ql" id="quiet"></ul></div>
+</section>
+
+<style>
+.how{border-top:3px solid var(--ink);margin-top:28px;padding:18px 0}
+.how h2{margin:0 0 10px;font-size:24px}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.hg div{border-top:2px solid var(--ink);padding-top:8px}
+.hg b{display:block;margin-bottom:2px}
+.hg p{margin:0;color:var(--sub);font-size:15px}
+.foot{border-top:3px solid var(--ink);margin-top:20px;padding:18px 0 40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot p{flex:1 1 100%;margin:0;font-size:14px;color:var(--sub);max-width:80ch}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:600;display:none;z-index:9;white-space:nowrap}
+</style>
+<section class="how" aria-labelledby="hh">
+<h2 id="hh">How the ranking works</h2>
+<div class="hg">
+<div><b>Only rounds they led</b><p>A fund that joins rounds can't start yours. Every match is a round the fund led or co-led, with a link to the announcement.</p></div>
+<div><b>Your stage, your size</b><p>A lead at your stage counts most; one stage away counts half. If you add a raise size, rounds of a similar size rank higher.</p></div>
+<div><b>Recent beats old</b><p>A 2026 lead counts about twice a 2021 lead. A fund that only led deals like yours in 2021 is listed apart as “went quiet”.</p></div>
+<div><b>Thesis Tax on every fund</b><p>Each fund shows how closely it sticks to its own stated thesis, so you know whether its website is a reliable guide.</p></div>
+</div>
+</section>
+
+<div class="foot">
+<button id="copy">Copy my shortlist</button><button id="share">Copy link to this search</button>
+<p>Built on __NDEALS__ verified lead rounds from the __NFUNDS__ funds tracked by Thesis Tax, from 2021 and 2026 so far. That's a start, not the whole market: a fund missing here isn't a no. Sectors are tagged by hand from each announcement.</p>
+<p>Made by <a href="https://sonofclawdraws.com" target="_blank" rel="noopener">CLAW</a> · part of <a href="../">Thesis Tax</a> · for LPs: <a href="../mandate/">Mandate Checker</a></p>
+</div>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const D=__DATA__;
+const SEC={ai:'AI models & infra',aiapp:'AI apps & agents',dev:'Developer tools & data',sec:'Security',saas:'B2B software',fin:'Fintech',crypto:'Crypto',health:'Health & bio',climate:'Climate & energy',hw:'Hardware & robotics',ind:'Industrial & defense',prop:'Real estate & construction',cons:'Consumer',edu:'Education'};
+const ST=['pre','seed','a','b','c'],STN={pre:'Pre-seed',seed:'Seed',a:'Series A',b:'Series B',c:'Series C+'};
+const $=x=>document.getElementById(x);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)};
+let Q={stage:'seed',reg:'US',amt:'',secs:['aiapp']};
+try{const p=new URLSearchParams(location.search);if(p.get('stage')){Q={stage:ST.includes(p.get('stage'))?p.get('stage'):'seed',reg:p.get('reg')||'US',amt:p.get('amt')||'',secs:(p.get('s')||'').split(',').filter(s=>SEC[s]).slice(0,3)}}else{const s=JSON.parse(localStorage.getItem('f2l.v1'));if(s&&s.secs)Q=s}}catch(e){}
+const save=()=>{try{localStorage.setItem('f2l.v1',JSON.stringify(Q))}catch(e){}};
+
+function score(){
+const si=ST.indexOf(Q.stage),amt=parseFloat(String(Q.amt).replace(/[$,m\s]/gi,''));
+const R=D.map(f=>{let s=0,hits=[];for(const d of f.deals){
+if(!d.sec.some(x=>Q.secs.includes(x)))continue;
+const di=ST.indexOf(d.st),gap=di<0?2:Math.abs(di-si);const ws=gap===0?1:gap===1?.5:gap===2?.15:.05;
+const wy=d.yr>=2026?1:d.yr>=2024?.8:d.yr>=2022?.6:.45;
+const wr=d.rg===Q.reg?1:f.hq===Q.reg?.8:Q.reg==='US'?.5:.35;
+const wz=isFinite(amt)&&amt>0&&d.amt?((d.amt/amt>=.4&&d.amt/amt<=2.5)?1:.6):1;
+const w=ws*wy*wr*wz;s+=w;hits.push({...d,w,gap})}
+hits.sort((a,b)=>b.w-a.w||b.yr-a.yr);
+const recent=hits.filter(h=>h.yr>=2024),old=hits.filter(h=>h.yr<2024),years=new Set(f.deals.map(d=>d.yr));
+return{f,s,hits,recent:recent.length,quiet:hits.length>0&&!recent.length&&[...years].some(y=>y>=2024),moving:recent.length>0&&!old.length&&[...years].some(y=>y<2024),atStage:hits.some(h=>h.gap===0)}});
+return R}
+
+function render(){
+$('qStage').value=Q.stage;$('qReg').value=Q.reg;if(document.activeElement!==$('qAmt'))$('qAmt').value=Q.amt;
+$('qSec').innerHTML=Object.entries(SEC).map(([k,v])=>`<button type="button" class="chip" data-s="${k}" aria-pressed="${Q.secs.includes(k)}">${v}</button>`).join('');
+if(!Q.secs.length){$('rh').textContent='Pick what you build to see your leads';$('rs').textContent='';$('list').innerHTML='';$('quietBox').hidden=true;save();return}
+const R=score(),live=R.filter(r=>r.s>0&&!r.quiet).sort((a,b)=>b.s-a.s||a.f.name.localeCompare(b.f.name)),quiet=R.filter(r=>r.quiet).sort((a,b)=>b.s-a.s);
+const top=live.slice(0,10),mx=top.length?top[0].s:1,secN=Q.secs.map(s=>SEC[s]).join(', ');
+$('rh').textContent=top.length?`Your lead shortlist: ${top.length} fund${top.length>1?'s':''}`:'No fund in the data has led a round like yours yet';
+$('rs').textContent=`${STN[Q.stage]} · ${secN} · ${Q.reg}${Q.amt?` · $${Q.amt}M raise`:''}. Ranked by the rounds each fund actually led.`;
+$('list').innerHTML=top.length?top.map((r,i)=>{const f=r.f,pct=Math.max(8,Math.round(r.s/mx*100));
+const bd=[r.atStage?`<span class="bd hot">Leads at ${STN[Q.stage]}</span>`:'',r.moving?'<span class="bd">Moving into your space</span>':'',f.tax!=null?`<span class="bd${f.tax>=15?' hot':' soft'}">Thesis Tax ${f.tax}%</span>`:'',f.hq!=='US'?`<span class="bd soft">${esc(f.hq)} fund</span>`:''].join('');
+const why=`Led ${r.hits.length} round${r.hits.length>1?'s':''} like yours${r.recent?`, ${r.recent} since 2024`:''}.`;
+return`<article class="fund"><div class="rk num">${i+1}</div><div><h3>${esc(f.name)}</h3><p class="why">${why}</p><div>${bd}</div>
+<ul class="rc">${r.hits.slice(0,4).map(h=>`<li><b>${esc(h.co)}</b> · <span class="num">${esc(h.rd)}${/20\d\d/.test(h.rd)?'':' · '+h.yr}</span> · ${esc(h.note)} ${safe(h.src)?`<a href="${esc(h.src)}" target="_blank" rel="noopener" aria-label="Announcement for ${esc(h.co)}">↗</a>`:''}</li>`).join('')}</ul>
+<div class="links"><a href="../?fund=${encodeURIComponent(f.id)}">See ${esc(f.name)} on Thesis Tax →</a></div></div>
+<div class="mt"><b class="num">${pct}</b><span>match</span><div class="mbar" aria-hidden="true"><i style="width:${pct}%"></i></div></div></article>`}).join(''):'<p class="empty">Try a nearby stage or another sector. This list covers the funds Thesis Tax tracks so far.</p>';
+$('quietBox').hidden=!quiet.length;
+$('quiet').innerHTML=quiet.slice(0,6).map(r=>`<li><b>${esc(r.f.name)}</b>: last led ${esc(r.hits[0].co)} (${r.hits[0].yr})</li>`).join('');
+save()}
+
+$('qStage').onchange=e=>{Q.stage=e.target.value;render()};
+$('qReg').onchange=e=>{Q.reg=e.target.value;render()};
+$('qAmt').oninput=e=>{Q.amt=e.target.value.trim();render()};
+$('qSec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;
+if(Q.secs.includes(k))Q.secs=Q.secs.filter(x=>x!==k);else{if(Q.secs.length>=3){toast('Pick up to 3: tap one to remove it');return}Q.secs=[...Q.secs,k]}
+render();document.querySelector(`[data-s="${k}"]`)?.focus()});
+const url=()=>{const b=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://sonofclawdraws-max.github.io/thesis-tax/lead/';return b+'?stage='+Q.stage+'&reg='+encodeURIComponent(Q.reg)+'&s='+Q.secs.join(',')+(Q.amt?'&amt='+encodeURIComponent(Q.amt):'')};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy blocked here')}};
+$('copy').onclick=()=>{const R=score().filter(r=>r.s>0&&!r.quiet).sort((a,b)=>b.s-a.s).slice(0,10);
+copy(`Lead shortlist: ${STN[Q.stage]} · ${Q.secs.map(s=>SEC[s]).join(', ')} · ${Q.reg}\n`+R.map((r,i)=>`${i+1}. ${r.f.name}: led ${r.hits.slice(0,3).map(h=>h.co+' ('+h.yr+')').join(', ')}`).join('\n')+`\nFounder to Leader: ${url()}`,'Shortlist copied')};
+$('share').onclick=()=>copy(url(),'Link copied');
+render();
+}
+</script>
+</body>
+</html>
