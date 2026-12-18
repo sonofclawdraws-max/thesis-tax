@@ -40,9 +40,30 @@ T = {
 "Relay":"crypto","Isembard":"ind hw","Board":"cons hw","Pascal":"fin crypto","Tolan":"aiapp cons",
 "Tenor":"crypto fin","Hello Clever":"fin",
 }
-# company region where it isn't the US
-R = {"Europe":"Finoa|Cobee|Sweep|Kili Technology|Duvo|Suprema|Easol|TestGorilla|Dex|Upciti|Hier Foods|Payhawk|Attio|Amenitiz|Graneet|Aardaia|Grubel|Isembard|Onodrim Industries|Cambiotics|Getmobil|Enode|Forecast|PolyAI|Atom Learning|Origin",
+# company region where it isn't the US (hand-assigned from each company's announced HQ).
+# Anything not listed here defaults to "US" and is marked rgi (region not hand-tagged) in the build.
+R = {"Europe":"Finoa|Cobee|Sweep|Kili Technology|Duvo|Suprema|Easol|TestGorilla|Dex|Upciti|Hier Foods|Payhawk|Attio|Amenitiz|Graneet|Aardaia|Grubel|Isembard|Onodrim Industries|Cambiotics|Getmobil|Enode|Forecast|PolyAI|Atom Learning|Origin"
+               "|Dune Analytics|ev.energy|BioPhero|Euler|Aztec|Liquity|Modern Relay",
      "India":"Even|Oolka|Leena AI|Emergent|Even Healthcare|Flam",
-     "Asia & Pacific":"Pintu|Aculys Pharma|Syenta|Hello Clever",
+     "Asia & Pacific":"Pintu|Aculys Pharma|Syenta|Hello Clever|Halter|Nansen|KAST|Assignar",
+     "Canada":"Suborbital",
+     "Israel":"StarkWare",
      "Africa & LatAm":"Zeno"}
-FUNDREGION={"balderton":"Europe","notion":"Europe","pointnine":"Europe"}
+# Fund HQ where it isn't the US. "Global" = a vehicle with no single home market (scored as a near match everywhere).
+FUNDREGION={"balderton":"Europe","notion":"Europe","pointnine":"Europe","radical":"Canada","softbank":"Global"}
+# Regions treated as next door to each other when ranking.
+NEAR={("US","Canada"),("Canada","US")}
+# Deals that bought tokens from a protocol/DAO treasury rather than company equity: no stage is inferred for these.
+TOKEN={"Lido"}
+# Region tags that rest on thin evidence and should be checked by hand (listed in DATA_PROVENANCE.md).
+REGION_VERIFY={"Modern Relay":"tagged Europe only because its source is a European startup site",
+  "Evergrow":"may be Israel-based; tagged US by default",
+  "Onyx Security":"source is an Israeli outlet; tagged US by default",
+  "42Crunch":"founded in Europe, HQ reported in the US",
+  "ElevenLabs":"HQ reported in both New York and London",
+  "Fireblocks":"New York HQ, Israel R&D",
+  "Nomio":"source is a European outlet; tagged US by default",
+  "Hosta.ai":"HQ not confirmed",
+  "ThinkLabs":"source is a Canadian outlet; tagged US by default",
+  "Leena AI":"HQ reported in both the US and India",
+  "Emergent":"HQ reported in both the US and India"}

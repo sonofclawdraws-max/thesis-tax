@@ -60,9 +60,13 @@ h1{margin:0;font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;letter-
 .bar .c{text-align:right;color:var(--sub);font-size:13px}
 .sample{font-size:13px;color:var(--sub);margin:12px 0 0}
 .banner{background:var(--ambbg);color:var(--amb);padding:10px 14px;font-size:14px;font-weight:600;margin-top:16px}
+.warn{border:2.5px solid var(--red);background:var(--card);padding:12px 16px;margin:0 0 16px;font-size:15px;max-width:80ch}
+.warn b:first-child{color:var(--red);display:block;font-size:16px;margin-bottom:2px}
+.foot .warn{flex:1 1 100%;margin:0 0 4px}
+.dn{font-size:13px;color:var(--sub);margin:8px 0 0;max-width:80ch}
 </style>
 <main class="wrap">
-<div id="shared" class="banner" hidden>Loaded from a shared link. Changes you make stay in your browser only.</div>
+<div id="shared" class="banner" hidden>Loaded from a shared link. Everything shown came from the link itself, which anyone holding it can read. Changes you make stay in your browser unless you share again.</div>
 <section aria-labelledby="vh">
 <div class="verdict"><h2 id="vh"></h2><span class="fund" id="vFund"></span></div>
 <div class="score">
@@ -71,6 +75,7 @@ h1{margin:0;font-size:clamp(40px,7vw,60px);font-weight:800;line-height:1;letter-
 <div class="box"><b class="num" id="sBasket"></b><span id="sBasketL"></span><div class="meter" id="sMeter" hidden><i></i></div></div>
 </div>
 <div class="bars" id="bars" aria-label="Deals flagged by rule"></div>
+<p class="dn">These numbers come only from the deals you enter. “Inside the mandate” is a share of your list, not a rating of the fund, and the checker sees nothing you leave out.</p>
 <p class="sample" id="sampleNote">Sample data: “Example Seed Fund I” is fictional, made up to show how the checker works. Tap “Start blank” to enter a real fund.</p>
 </section>
 
@@ -87,6 +92,7 @@ label small{font-weight:400;color:var(--sub)}
 </style>
 <section class="sec" aria-labelledby="mh">
 <h2 id="mh">1 · The mandate</h2>
+<div class="warn" role="note"><b>⚠ Don't paste confidential LP or fund data.</b> A share link puts everything you enter here (fund name, size, limits and every deal) straight into the link itself. It is <b>not encrypted</b>: it is only encoded, so anyone who has the link can read it, and it ends up in browser history, chat logs and link previews. Use public or made-up numbers if you plan to share.</div>
 <p>Copy the limits from the fund's LPA, side letter or fundraising deck. Leave a field blank to skip that rule.</p>
 <div class="grid">
 <label>Fund name<input id="mName" autocomplete="off"></label>
@@ -148,7 +154,7 @@ textarea{min-height:130px;font-size:14px;font-family:'IBM Plex Mono',ui-monospac
 </form>
 <datalist id="secList"></datalist><datalist id="geoList"></datalist>
 <details><summary>Paste many deals at once</summary>
-<p class="hint">One deal per line: company, year, stage, sector, region, check in $M, and optionally “follow-on”. Copy rows straight from a spreadsheet, or type them with commas. A header row is skipped.</p>
+<p class="hint">One deal per line: company, year, stage, sector, region, check in $M, and optionally “follow-on”. Copy rows straight from a spreadsheet, or type them with commas. A header row is skipped. Pasted values are interpreted: stages are mapped to the nearest option (for example, Series D and Growth count as Series C+, Angel as Seed), and a check of 10,000 or more is read as dollars and converted to $M. Check the table after pasting.</p>
 <textarea id="bulk" placeholder="Acme Robotics, 2025, Seed, Robotics, US, 2.5&#10;Acme Robotics, 2026, Series A, Robotics, US, 4, follow-on"></textarea>
 <div style="padding-top:8px"><button class="solid" id="bulkBtn">Add these deals</button></div>
 </details>
@@ -179,7 +185,7 @@ textarea{min-height:130px;font-size:14px;font-family:'IBM Plex Mono',ui-monospac
 <div><b>Stage and check size</b><p>Apply to first checks only. Follow-ons into an existing company are exempt, as most fund agreements allow.</p></div>
 <div><b>Sector and region</b><p>Matched against your allowed lists, ignoring capitals. Apply to every check.</p></div>
 <div><b>Concentration</b><p>Adds up every check into the same company and compares the total with the fund size.</p></div>
-<div><b>Basket</b><p>Deals whose only issue is stage, sector or region draw on the basket, oldest first. Once it is used up, later ones become breaches. A deal that also breaks check size or concentration is a breach either way.</p></div>
+<div><b>Basket</b><p>Deals whose only issue is stage, sector or region draw on the basket, oldest first (an assumption: your LPA may count it differently). Once it is used up, later ones become breaches. A deal that also breaks check size or concentration is a breach either way.</p></div>
 </div>
 </section>
 
@@ -188,12 +194,14 @@ textarea{min-height:130px;font-size:14px;font-family:'IBM Plex Mono',ui-monospac
 .foot p{flex:1 1 100%;margin:0;font-size:14px;color:var(--sub);max-width:80ch}
 #toast span{white-space:nowrap}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;font-weight:600;display:none;z-index:9;align-items:center;gap:10px;max-width:calc(100vw - 32px)}
 #toast button{min-height:36px;border-color:var(--bg);background:var(--ink);color:var(--bg);padding:0 12px}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header .back,.foot button,#copyQ,form.add,details,#toast,.acts,.banner,#sampleNote,.chips button[aria-pressed=false]{display:none!important}body{font-size:11pt}.box,.deal,.qs li,.how div{break-inside:avoid}.sec{break-before:auto}input{border:0;padding:0;min-height:0}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header .back,.foot button,#copyQ,form.add,details,#toast,.acts,.banner,.warn,#sampleNote,.chips button[aria-pressed=false]{display:none!important}body{font-size:11pt}.box,.deal,.qs li,.how div{break-inside:avoid}.sec{break-before:auto}input{border:0;padding:0;min-height:0}}
 </style>
 <div class="foot">
-<button id="copy">Copy findings</button><button id="csv">Download CSV</button><button id="share">Copy share link</button><button id="print">Print report</button><button id="clear">Start blank</button><button id="reset">Load sample</button>
-<p>The checker only tests what you enter. It can't see private side letters, approved exceptions or recycled capital, so treat each flag as a question for the GP, not a verdict. Your data stays in this browser unless you copy a share link.</p>
+<div class="warn" id="shareWarn" role="note"><b>⚠ Don't paste confidential LP or fund data.</b> A share link puts everything you enter here (fund name, size, limits and every deal) straight into the link itself. It is <b>not encrypted</b>: it is only encoded, so anyone who has the link can read it, and it ends up in browser history, chat logs and link previews. Use public or made-up numbers if you plan to share.</div>
+<button id="share">Copy share link</button><button id="copy">Copy findings</button><button id="csv">Download CSV</button><button id="print">Print report</button><button id="clear">Start blank</button><button id="reset">Load sample</button>
+<p>The checker only tests what you enter. It can't see private side letters, approved exceptions or recycled capital, so treat each flag as a question for the GP, not a verdict. Your data is saved in this browser's local storage and is never sent to a server. A share link carries it in the URL, unencrypted.</p>
 <p>Made by <a href="https://sonofclawdraws.com" target="_blank" rel="noopener">CLAW</a> · part of <a href="../">Thesis Tax</a></p>
+<p><b>Free and non-commercial.</b> Informational only, not legal, compliance or investment advice. The checker ships no fund data; the sample fund is fictional. Code: <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Fonts: Inter Tight and IBM Plex Mono (SIL Open Font License).</p>
 </div>
 </main>
 <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastU" hidden>Undo</button></div>
@@ -327,7 +335,7 @@ return t+'\nFlags are questions for the GP, not verdicts. Mandate Checker by CLA
 const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(err){window.prompt?prompt('Copy this:',t):toast('Copy blocked here')}};
 $('copy').onclick=()=>copy(findings(),'Findings copied');
 $('copyQ').onclick=()=>{const Q=questions(analyse());copy(Q.length?`Questions for the GP${S.m.name?' of '+S.m.name:''}:\n`+Q.map((x,i)=>`${i+1}. ${x}`).join('\n'):'No questions: every deal is inside the mandate.','Questions copied')};
-$('share').onclick=()=>{const url=location.origin+location.pathname+'#s='+enc({m:S.m,d:S.d.map(({id,...r})=>r)});copy(url,url.length>6000?'Link copied (long: works best under 200 deals)':'Share link copied')};
+$('share').onclick=()=>{const url=location.origin+location.pathname+'#s='+enc({m:S.m,d:S.d.map(({id,...r})=>r)});copy(url,url.length>6000?'Link copied (long). Reminder: it is not encrypted':'Share link copied. Reminder: it is not encrypted')};
 $('csv').onclick=()=>{const A=analyse(),q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
 const rows=[['Company','Year','Type','Stage','Sector','Region','Check $M','Result','Flags'],...A.rows.map(r=>[r.d.co,r.d.yr,r.d.ty,r.d.st,r.d.sec,r.d.geo,r.d.chk,r.clean?'Inside mandate':r.hard?'Breach':'Within basket',r.f.map(x=>x.r+': '+x.t).join('; ')])];
 const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');
