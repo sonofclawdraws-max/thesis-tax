@@ -57,7 +57,7 @@ label small{font-weight:400;color:var(--sub)}
 <h2 id="ah" style="position:absolute;left:-9999px">Your round</h2>
 <div class="ask">
 <label>Stage you're raising<select id="qStage"><option value="pre">Pre-seed</option><option value="seed">Seed</option><option value="a">Series A</option><option value="b">Series B</option><option value="c">Series C or later</option></select></label>
-<label>Where you're based<select id="qReg"><option>US</option><option>Europe</option><option>India</option><option>Asia & Pacific</option><option>Africa & LatAm</option></select></label>
+<label>Where you're based<select id="qReg"><option>US</option><option>Europe</option><option>India</option><option>Asia & Pacific</option><option>Canada</option><option>Israel</option><option>Africa & LatAm</option></select></label>
 <label class="full">Raise size <small>$ millions, optional</small><input id="qAmt" class="num" inputmode="decimal" placeholder="e.g. 3"></label>
 </div>
 <div class="secs"><div class="lab">What you build <span style="font-weight:400;color:var(--sub)">· pick up to 3</span></div><div class="chips" id="qSec" role="group" aria-label="Sectors"></div></div>
@@ -89,9 +89,13 @@ label small{font-weight:400;color:var(--sub)}
 .ql{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 20px}
 .ql li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .empty{padding:16px 0;color:var(--sub)}
+.dnote{border:1.5px solid var(--ink);background:var(--card);padding:10px 14px;margin:14px 0 0;font-size:14px}
+.dnote b{font-weight:700}
+.inf{font-size:12px;font-weight:600;color:var(--amb);white-space:nowrap}
 </style>
 <section class="res" aria-live="polite">
 <h2 id="rh"></h2><p class="sub" id="rs"></p>
+<p class="dnote" id="dnote"><b>How to read this.</b> “Relative match” is a ranking score scaled so the top fund in <i>your</i> list is 100. It is not a probability that a fund will lead your round, and it can't be compared across searches. Coverage is partial: __NDEALS__ public lead rounds from __NFUNDS__ funds, mostly __YEARS__ only (__PARTIAL__). Labels marked <span class="inf">inferred</span> were worked out by this tool, not stated by the source.</p>
 <div id="list"></div>
 <div class="quiet" id="quietBox"><h2>Went quiet in your space</h2><p>Led deals like yours in 2021, but none in 2026. Worth a check before you pitch.</p><ul class="ql" id="quiet"></ul></div>
 </section>
@@ -113,14 +117,16 @@ label small{font-weight:400;color:var(--sub)}
 <div><b>Only rounds they led</b><p>A fund that joins rounds can't start yours. Every match is a round the fund led or co-led, with a link to the announcement.</p></div>
 <div><b>Your stage, your size</b><p>A lead at your stage counts most; one stage away counts half. If you add a raise size, rounds of a similar size rank higher.</p></div>
 <div><b>Recent beats old</b><p>A 2026 lead counts about twice a 2021 lead. A fund that only led deals like yours in 2021 is listed apart as “went quiet”.</p></div>
-<div><b>Thesis Tax on every fund</b><p>Each fund shows how closely it sticks to its own stated thesis, so you know whether its website is a reliable guide.</p></div>
+<div><b>Thesis Tax on every fund</b><p>Each fund shows how closely it sticks to its own stated thesis, so you know whether its website is a reliable guide. It is the average of its scored years, and every rate is a judgment call.</p></div>
+<div><b>What gets inferred</b><p>When an announcement gives no stage, the stage is guessed from round size (__NINF__ rounds). Euro, pound and Australian dollar sizes are converted at fixed rates. Company regions are tagged by hand; untagged companies count as US. Token purchases get no stage.</p></div>
 </div>
 </section>
 
 <div class="foot">
 <button id="copy">Copy my shortlist</button><button id="share">Copy link to this search</button>
-<p>Built on __NDEALS__ verified lead rounds from the __NFUNDS__ funds tracked by Thesis Tax, from 2021 and 2026 so far. That's a start, not the whole market: a fund missing here isn't a no. Sectors are tagged by hand from each announcement.</p>
+<p>Built on __NDEALS__ lead rounds from the __NFUNDS__ funds tracked by Thesis Tax, from __YEARS__ (__PARTIAL__). That's a sample, not the whole market: a fund missing here isn't a no, and a fund's list here isn't its full portfolio. Sectors and regions are tagged by hand from each announcement. Where each record came from: <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/DATA_PROVENANCE.md" target="_blank" rel="noopener">data provenance ledger</a>.</p>
 <p>Made by <a href="https://sonofclawdraws.com" target="_blank" rel="noopener">CLAW</a> · part of <a href="../">Thesis Tax</a> · for LPs: <a href="../mandate/">Mandate Checker</a></p>
+<p><b>Free and non-commercial.</b> Informational only, not investment advice or a recommendation to raise from, or invest with, any fund. Built from public announcements linked on each deal; fund and company names belong to their owners, and no fund endorses this tool. Code: <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Fonts: Inter Tight and IBM Plex Mono (SIL Open Font License). Spot a wrong record? Tell <a href="https://x.com/SonOfClawDraws" target="_blank" rel="noopener">@SonOfClawDraws</a>.</p>
 </div>
 </main>
 <div id="toast" role="status"></div>
@@ -128,6 +134,7 @@ label small{font-weight:400;color:var(--sub)}
 <script>
 {
 const D=__DATA__;
+const NEAR=new Set(__NEAR__.map(p=>p.join('>')));
 const SEC={ai:'AI models & infra',aiapp:'AI apps & agents',dev:'Developer tools & data',sec:'Security',saas:'B2B software',fin:'Fintech',crypto:'Crypto',health:'Health & bio',climate:'Climate & energy',hw:'Hardware & robotics',ind:'Industrial & defense',prop:'Real estate & construction',cons:'Consumer',edu:'Education'};
 const ST=['pre','seed','a','b','c'],STN={pre:'Pre-seed',seed:'Seed',a:'Series A',b:'Series B',c:'Series C+'};
 const $=x=>document.getElementById(x);
@@ -135,7 +142,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)};
 let Q={stage:'seed',reg:'US',amt:'',secs:['aiapp']};
-try{const p=new URLSearchParams(location.search);if(p.get('stage')){Q={stage:ST.includes(p.get('stage'))?p.get('stage'):'seed',reg:p.get('reg')||'US',amt:p.get('amt')||'',secs:(p.get('s')||'').split(',').filter(s=>SEC[s]).slice(0,3)}}else{const s=JSON.parse(localStorage.getItem('f2l.v1'));if(s&&s.secs)Q=s}}catch(e){}
+try{const p=new URLSearchParams(location.search);if(p.get('stage')){Q={stage:ST.includes(p.get('stage'))?p.get('stage'):'seed',reg:['US','Europe','India','Asia & Pacific','Canada','Israel','Africa & LatAm'].includes(p.get('reg'))?p.get('reg'):'US',amt:p.get('amt')||'',secs:(p.get('s')||'').split(',').filter(s=>SEC[s]).slice(0,3)}}else{const s=JSON.parse(localStorage.getItem('f2l.v1'));if(s&&s.secs)Q=s}}catch(e){}
 const save=()=>{try{localStorage.setItem('f2l.v1',JSON.stringify(Q))}catch(e){}};
 
 function score(){
@@ -144,7 +151,7 @@ const R=D.map(f=>{let s=0,hits=[];for(const d of f.deals){
 if(!d.sec.some(x=>Q.secs.includes(x)))continue;
 const di=ST.indexOf(d.st),gap=di<0?2:Math.abs(di-si);const ws=gap===0?1:gap===1?.5:gap===2?.15:.05;
 const wy=d.yr>=2026?1:d.yr>=2024?.8:d.yr>=2022?.6:.45;
-const wr=d.rg===Q.reg?1:f.hq===Q.reg?.8:Q.reg==='US'?.5:.35;
+const wr=d.rg===Q.reg?1:(f.hq===Q.reg||f.hq==='Global')?.8:NEAR.has(d.rg+'>'+Q.reg)?.7:Q.reg==='US'?.5:.35;
 const wz=isFinite(amt)&&amt>0&&d.amt?((d.amt/amt>=.4&&d.amt/amt<=2.5)?1:.6):1;
 const w=ws*wy*wr*wz;s+=w;hits.push({...d,w,gap})}
 hits.sort((a,b)=>b.w-a.w||b.yr-a.yr);
@@ -159,14 +166,14 @@ if(!Q.secs.length){$('rh').textContent='Pick what you build to see your leads';$
 const R=score(),live=R.filter(r=>r.s>0&&!r.quiet).sort((a,b)=>b.s-a.s||a.f.name.localeCompare(b.f.name)),quiet=R.filter(r=>r.quiet).sort((a,b)=>b.s-a.s);
 const top=live.slice(0,10),mx=top.length?top[0].s:1,secN=Q.secs.map(s=>SEC[s]).join(', ');
 $('rh').textContent=top.length?`Your lead shortlist: ${top.length} fund${top.length>1?'s':''}`:'No fund in the data has led a round like yours yet';
-$('rs').textContent=`${STN[Q.stage]} · ${secN} · ${Q.reg}${Q.amt?` · $${Q.amt}M raise`:''}. Ranked by the rounds each fund actually led.`;
+$('rs').textContent=`${STN[Q.stage]} · ${secN} · ${Q.reg}${Q.amt?` · $${Q.amt}M raise`:''}. Ranked by the rounds each fund actually led. Top fund = 100.`;
 $('list').innerHTML=top.length?top.map((r,i)=>{const f=r.f,pct=Math.max(8,Math.round(r.s/mx*100));
-const bd=[r.atStage?`<span class="bd hot">Leads at ${STN[Q.stage]}</span>`:'',r.moving?'<span class="bd">Moving into your space</span>':'',f.tax!=null?`<span class="bd${f.tax>=15?' hot':' soft'}">Thesis Tax ${f.tax}%</span>`:'',f.hq!=='US'?`<span class="bd soft">${esc(f.hq)} fund</span>`:''].join('');
+const bd=[r.atStage?`<span class="bd hot">Leads at ${STN[Q.stage]}</span>`:'',r.moving?'<span class="bd">Moving into your space</span>':'',f.tax!=null?`<span class="bd${f.tax>=15?' hot':' soft'}" title="Average of ${f.nys} scored year${f.nys>1?'s':''}. Judgment, not fact.">Thesis Tax ${f.tax}% · ${f.nys} yr${f.nys>1?'s':''}</span>`:'',f.hq!=='US'?`<span class="bd soft">${esc(f.hq)} fund</span>`:''].join('');
 const why=`Led ${r.hits.length} round${r.hits.length>1?'s':''} like yours${r.recent?`, ${r.recent} since 2024`:''}.`;
 return`<article class="fund"><div class="rk num">${i+1}</div><div><h3>${esc(f.name)}</h3><p class="why">${why}</p><div>${bd}</div>
-<ul class="rc">${r.hits.slice(0,4).map(h=>`<li><b>${esc(h.co)}</b> · <span class="num">${esc(h.rd)}${/20\d\d/.test(h.rd)?'':' · '+h.yr}</span> · ${esc(h.note)} ${safe(h.src)?`<a href="${esc(h.src)}" target="_blank" rel="noopener" aria-label="Announcement for ${esc(h.co)}">↗</a>`:''}</li>`).join('')}</ul>
+<ul class="rc">${r.hits.slice(0,4).map(h=>`<li><b>${esc(h.co)}</b> · <span class="num">${esc(h.rd)}${/20\d\d/.test(h.rd)?'':' · '+h.yr}</span> · ${esc(h.note)}${h.inf?' <span class="inf">stage inferred from size</span>':''}${h.tok?' <span class="inf">token purchase, not equity</span>':''}${h.fx?' <span class="inf">size converted to USD</span>':''} ${safe(h.src)?`<a href="${esc(h.src)}" target="_blank" rel="noopener" aria-label="Announcement for ${esc(h.co)}">↗</a>`:''}</li>`).join('')}</ul>
 <div class="links"><a href="../?fund=${encodeURIComponent(f.id)}">See ${esc(f.name)} on Thesis Tax →</a></div></div>
-<div class="mt"><b class="num">${pct}</b><span>match</span><div class="mbar" aria-hidden="true"><i style="width:${pct}%"></i></div></div></article>`}).join(''):'<p class="empty">Try a nearby stage or another sector. This list covers the funds Thesis Tax tracks so far.</p>';
+<div class="mt"><b class="num">${pct}</b><span>relative match</span><div class="mbar" aria-hidden="true"><i style="width:${pct}%"></i></div></div></article>`}).join(''):'<p class="empty">Try a nearby stage or another sector. This list covers the funds Thesis Tax tracks so far.</p>';
 $('quietBox').hidden=!quiet.length;
 $('quiet').innerHTML=quiet.slice(0,6).map(r=>`<li><b>${esc(r.f.name)}</b>: last led ${esc(r.hits[0].co)} (${r.hits[0].yr})</li>`).join('');
 save()}

@@ -10,38 +10,41 @@ Thesis Tax scores how far a venture fund strays from its own published thesis. E
 
 A year's tax is the average across those rounds. Ratings are judgment, not fact. Every deal links to its public source.
 
-First result: Union Square Ventures paid **15%** in 2021 and **9%** in 2026.
+The site is **free and non-commercial**. Nothing on it is for sale.
+
+| Page | What it does |
+|---|---|
+| `/` | Thesis Tax: each fund's tax by year, with a receipt on every deal |
+| `/lead/` | Founder to Leader: funds ranked by the rounds they actually led (generated) |
+| `/mandate/` | Mandate Checker for LPs: checks deals you enter against a fund's limits |
 
 Made by [CLAW](https://sonofclawdraws.com).
 
----
+## Rebuild
 
-## Put it online with GitHub Pages (about 5 minutes)
+Fund and deal data live in `index.html` (`const FUNDS`, `const TL`). Sector and region tags live in `tools/lead_tags.py`. After changing either, run:
 
-1. Sign in to GitHub as **sonofclawdraws-max**.
-2. Click **+** (top right), then **New repository**. Name it `thesis-tax`, set it to **Public**, and click **Create repository**.
-3. Click **uploading an existing file**. Drag in `index.html` and `README.md`, then click **Commit changes**.
-4. Go to **Settings**, then **Pages** in the left menu. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
-5. Wait a minute or two. The site goes live at:
-   **https://sonofclawdraws-max.github.io/thesis-tax/**
+```
+python3 tools/build.py
+```
 
-## Turn on the "Get a full report" button
+That rebuilds `lead/index.html` and `DATA_PROVENANCE.md`, then runs a free-site check that fails if any paid-report or store wording comes back. `python3 tools/build.py --audit-history` searches every commit for private exports, scores, campaign fields and emails.
 
-The button stays hidden until you add a payment link.
+## Data
 
-1. Make the link:
-   - **Stripe (recommended):** in your Stripe Dashboard, go to **Payment Links**, create a product called "Thesis Tax report," set your price, and copy the link.
-   - **Or Shopify:** add a digital product called "Thesis Tax report" and copy its product page link.
-2. In GitHub, open `index.html` and click the pencil icon to edit.
-3. Find this line near the bottom:
-   `const REPORT_URL='';`
-   Paste your link between the quotes, like this:
-   `const REPORT_URL='https://buy.stripe.com/your-link';`
-4. Click **Commit changes**. The button shows up a minute later.
+- Every fund and deal record comes from a public web page, linked on the record. `DATA_PROVENANCE.md` lists each source, its type, when it was added and anything that still needs checking.
+- No private, paid or licensed datasets are used, and no fund or LP data is stored. Mandate Checker data stays in the visitor's browser unless they copy a share link, which puts it in the URL unencrypted.
+- Coverage is partial: most funds have only 2021 and 2026 scored, and 2026 is a partial year.
 
-When someone pays, Stripe or Shopify emails you. You score their fund in the app and send the report.
+## License and terms
+
+- Code: [MIT](LICENSE).
+- Data: compiled from public sources and offered for information only. It is not investment advice, an offer, or a recommendation to invest in or raise from any fund. Ratings and thesis labels are the author's opinions. Fund and company names are their owners' trademarks; no fund endorses or is affiliated with this site.
+- Quotes on the home page belong to their authors (Fred Wilson / AVC, NextView Ventures, the EFMA 2014 paper) and link to the original.
+- Fonts: Inter Tight and IBM Plex Mono, SIL Open Font License 1.1, served by Google Fonts.
 
 ## Rules to keep it clean
 
-- GitHub Pages hosts the free app only. Payments happen on Stripe or Shopify, never on the GitHub page.
 - Keep the "ratings are judgment, not fact" line and the source links on every scorecard you publish.
+- Add a public source for every new record, then rebuild so the provenance ledger picks it up.
+- Spot a wrong lead or a bad call? Tell [@SonOfClawDraws](https://x.com/SonOfClawDraws) on X.
