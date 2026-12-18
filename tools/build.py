@@ -295,7 +295,9 @@ def build_provenance(lead):
              'Re-run that check with `python3 tools/build.py --audit-history`.\n')
     L.append('\n## Removed in the free-site cleanup\n\n'
              '- The paid-report order form and its `eligible-funds` list (fund thesis quotes and year ranges used only '
-             'to pre-fill orders) were deleted from `index.html`.\n')
+             'to pre-fill orders) were deleted from `index.html`.\n'
+             '- Funds with no scorable year (Incisive Ventures, Rock Health, Tusk Venture Partners) were removed, along '
+             'with records sourced only from paid databases (Preqin, Crunchbase, PitchBook and similar).\n')
     wr('DATA_PROVENANCE.md', ''.join(L))
     print(f'DATA_PROVENANCE.md: {len(deal_rows)} deals, {primary} primary, HIGH {flags["HIGH"]}, MEDIUM {flags["MEDIUM"]}')
 
