@@ -312,7 +312,7 @@ def site_files():
         files = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT).decode().splitlines()
     except Exception:
         files = [os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(ROOT) if '.git' not in d for f in fs]
-    files += ['lead/index.html', 'DATA_PROVENANCE.md']
+    files += ['lead/index.html', 'x/index.html', 'DATA_PROVENANCE.md']
     return sorted({f for f in files if f.endswith(('.html', '.md', '.py', '.json', '.js', '.css', '.txt'))
                    and f != 'tools/build.py' and os.path.exists(os.path.join(ROOT, f))})
 
@@ -343,10 +343,25 @@ def audit_history():
         print('  ', h[:200])
 
 
+def build_x():
+    out = []
+    for f in sorted(FUNDS, key=lambda f: f['name'].lower()):
+        ys = [{'y': y['year'], 't': round(sum(d['rate'] for d in y['deals']) / len(y['deals']), 2), 'n': len(y['deals']),
+               'd': sum(d['rate'] == 25 for d in y['deals'])} for y in sorted(f['years'], key=lambda y: y['year']) if y['deals']]
+        tl = TL.get(f['id'], {})
+        out.append({'id': f['id'], 'name': f['name'], 'hq': FUNDREGION.get(f['id'], 'US'),
+                    'lab': tl[max(tl, key=int)] if tl else None, 'ys': ys})
+    html = (rd('tools/x_template.html').replace('__DATA__', json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+            .replace('__PY__', str(PARTIAL_YEAR)).replace('__PARTIAL__', f'{PARTIAL_YEAR} is a partial year, with {PARTIAL_NOTE}'))
+    wr('x/index.html', html)
+    print(f'x/index.html: {len(out)} funds')
+
+
 if __name__ == '__main__':
     if '--audit-history' in sys.argv:
         audit_history()
         sys.exit(0)
     lead = build_lead()
+    build_x()
     build_provenance(lead)
     check_free()

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thesis Tax · Did this VC stick to its thesis?</title>
+<meta name="description" content="Pick a VC and see how far it strayed from its own published thesis, year by year. Free. Judgment calls, receipts on every deal.">
+<meta property="og:title" content="Thesis Tax">
+<meta property="og:description" content="Did this VC stick to its own thesis? Pick a fund. Free.">
+<meta property="og:image" content="https://sonofclawdraws-max.github.io/thesis-tax/share-card.png">
+<meta property="og:url" content="https://sonofclawdraws-max.github.io/thesis-tax/x/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thesis Tax">
+<meta name="twitter:description" content="Did this VC stick to its own thesis? Pick a fund. Free.">
+<meta name="twitter:image" content="https://sonofclawdraws-max.github.io/thesis-tax/share-card.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f2f2f2);--sub:light-dark(#5a564f,#b0aba3);--line:light-dark(#dcd8cf,#33312d);--card:light-dark(#f7f5f0,#1a1917);--red:light-dark(#c81e17,#ff5a4e);--amb:light-dark(#9a5700,#ffb547);--ok:light-dark(#2f6b3a,#7fd18f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:480px;margin:0 auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+h1{margin:0;font-size:28px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.tag{margin:4px 0 12px;color:var(--sub);font-size:14px}
+select{width:100%;min-height:48px;padding:0 12px;font:600 17px system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:0}
+.card{border:2px solid var(--ink);margin-top:12px}
+.hd{padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.fn{font-size:20px;font-weight:800;line-height:1.2}
+.bd{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid var(--line);color:var(--sub);padding:1px 6px;margin:4px 4px 0 0}
+.bd.s{border-color:var(--ok);color:var(--ok)}
+.yrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.y{padding:10px 12px;border-right:1px solid var(--line)}.y:last-child{border-right:0}
+.yl{font-size:12px;color:var(--sub);font-weight:600}
+.pt{color:var(--amb)}
+.big{font-size:40px;font-weight:700;line-height:1.05}
+.m{font-size:12px;color:var(--sub)}
+.v{padding:8px 12px;font-weight:600;border-top:1px solid var(--line);font-size:15px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+button,.a{min-height:46px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 15px system-ui,sans-serif;text-decoration:none;border-radius:0;cursor:pointer}
+.pri{background:var(--ink);color:var(--bg)}
+.key{font-size:13px;color:var(--sub);margin:12px 0 0}
+.fine{font-size:12px;color:var(--sub);margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.fine a,.key a{color:inherit}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;font-weight:600;display:none}
+</style>
+</head>
+<body>
+<main class="w">
+<h1>Thesis Tax</h1>
+<p class="tag">Did this VC stick to its own thesis? <span class="num" id="cnt"></span></p>
+<label for="f" style="position:absolute;left:-9999px">Pick a VC</label>
+<select id="f"></select>
+<section class="card" aria-live="polite">
+<div class="hd"><div class="fn" id="fn"></div><div id="bds"></div></div>
+<div class="yrs" id="yrs"></div>
+<div class="v" id="v"></div>
+</section>
+<div class="btns">
+<button class="pri" id="post" type="button">Post on X</button>
+<button id="cp" type="button">Copy link</button>
+</div>
+<a class="a" id="full" href="../" style="margin-top:8px">See every deal and receipt →</a>
+<p class="key"><b>0%</b> fits its thesis · <b>10%</b> stretch · <b>25%</b> style drift. A year's tax is the average of the rounds the fund led. Judgment calls, not fact.</p>
+<p class="fine">Partial coverage: public lead deals found so far, not full portfolios. 2026 is a partial year, with deals through mid-December 2026. Free and non-commercial; informational only, not investment advice. <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/DATA_PROVENANCE.md">Sources</a> · <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/LICENSE">MIT</a> · by <a href="https://x.com/SonOfClawDraws">@SonOfClawDraws</a></p>
+</main>
+<div id="toast" role="status"></div>
+<script>
+{
+const D=[{"id":"amplify","name":"Amplify Partners","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":2,"d":0},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"a16z","name":"Andreessen Horowitz (a16z)","hq":"US","lab":"Generic","ys":[{"y":2021,"t":4.0,"n":5,"d":0},{"y":2026,"t":4.0,"n":5,"d":0}]},{"id":"balderton","name":"Balderton Capital","hq":"Europe","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":5,"d":0},{"y":2026,"t":0.0,"n":2,"d":0}]},{"id":"bessemer","name":"Bessemer Venture Partners","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":5,"d":0},{"y":2026,"t":0.0,"n":2,"d":0}]},{"id":"collab","name":"Collaborative Fund","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":3,"d":0},{"y":2026,"t":3.33,"n":3,"d":0}]},{"id":"congruent","name":"Congruent Ventures","hq":"US","lab":"Specific","ys":[{"y":2021,"t":3.33,"n":3,"d":0},{"y":2026,"t":0.0,"n":2,"d":0}]},{"id":"conviction","name":"Conviction","hq":"US","lab":"Specific","ys":[{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"dcvc","name":"DCVC","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":3,"d":0},{"y":2026,"t":2.5,"n":4,"d":0}]},{"id":"eclipse","name":"Eclipse","hq":"US","lab":"Specific","ys":[{"y":2021,"t":15.0,"n":3,"d":1},{"y":2026,"t":2.5,"n":4,"d":0}]},{"id":"eip","name":"Energy Impact Partners","hq":"US","lab":"Specific","ys":[{"y":2021,"t":12.5,"n":4,"d":2},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"fifthwall","name":"Fifth Wall","hq":"US","lab":"Specific","ys":[{"y":2021,"t":0.0,"n":4,"d":0},{"y":2026,"t":0.0,"n":2,"d":0}]},{"id":"foundersfund","name":"Founders Fund","hq":"US","lab":"Generic","ys":[{"y":2021,"t":16.0,"n":5,"d":2},{"y":2026,"t":6.25,"n":4,"d":1}]},{"id":"incisive","name":"Incisive Ventures","hq":"US","lab":"Generic","ys":[]},{"id":"initialized","name":"Initialized Capital","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":3,"d":0},{"y":2026,"t":0.0,"n":2,"d":0}]},{"id":"khosla","name":"Khosla Ventures","hq":"US","lab":"Generic","ys":[{"y":2021,"t":6.0,"n":5,"d":0},{"y":2026,"t":4.0,"n":5,"d":0}]},{"id":"lowercarbon","name":"Lowercarbon Capital","hq":"US","lab":"Specific","ys":[{"y":2021,"t":0.0,"n":2,"d":0},{"y":2026,"t":6.67,"n":3,"d":0}]},{"id":"matrix","name":"Matrix","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":2,"d":0},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"maveron","name":"Maveron","hq":"US","lab":"Generic","ys":[{"y":2026,"t":2.5,"n":4,"d":0}]},{"id":"mayfield","name":"Mayfield","hq":"US","lab":"Specific","ys":[{"y":2021,"t":0.0,"n":3,"d":0},{"y":2026,"t":0.0,"n":4,"d":0}]},{"id":"notion","name":"Notion Capital","hq":"Europe","lab":"Specific","ys":[{"y":2021,"t":10.0,"n":2,"d":0},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"obvious","name":"Obvious Ventures","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":3,"d":0},{"y":2026,"t":5.0,"n":2,"d":0}]},{"id":"pantera","name":"Pantera Capital","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":4,"d":0},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"paradigm","name":"Paradigm","hq":"US","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":5,"d":0},{"y":2026,"t":0.0,"n":4,"d":0}]},{"id":"playground","name":"Playground Global","hq":"US","lab":"Specific","ys":[{"y":2021,"t":3.33,"n":3,"d":0},{"y":2026,"t":11.25,"n":4,"d":1}]},{"id":"pointnine","name":"Point Nine","hq":"Europe","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":3,"d":0},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"prelude","name":"Prelude Ventures","hq":"US","lab":"Specific","ys":[{"y":2021,"t":5.0,"n":2,"d":0},{"y":2026,"t":5.0,"n":2,"d":0}]},{"id":"qed","name":"QED Investors","hq":"US","lab":"Specific","ys":[{"y":2021,"t":2.5,"n":4,"d":0},{"y":2026,"t":12.5,"n":2,"d":1}]},{"id":"radical","name":"Radical Ventures","hq":"Canada","lab":"Specific","ys":[{"y":2021,"t":0.0,"n":2,"d":0},{"y":2026,"t":0.0,"n":3,"d":0}]},{"id":"rockhealth","name":"Rock Health","hq":"US","lab":null,"ys":[]},{"id":"sequoia","name":"Sequoia Capital","hq":"US","lab":"Generic","ys":[{"y":2021,"t":11.25,"n":4,"d":1},{"y":2026,"t":9.0,"n":5,"d":1}]},{"id":"softbank","name":"SoftBank Vision Fund","hq":"Global","lab":"Generic","ys":[{"y":2021,"t":0.0,"n":4,"d":0},{"y":2026,"t":5.0,"n":2,"d":0}]},{"id":"tusk","name":"Tusk Venture Partners","hq":"US","lab":null,"ys":[]},{"id":"usv","name":"Union Square Ventures","hq":"US","lab":"Generic","ys":[{"y":2021,"t":15.0,"n":4,"d":2},{"y":2026,"t":9.0,"n":5,"d":1}]},{"id":"variant","name":"Variant","hq":"US","lab":"Generic","ys":[{"y":2026,"t":5.0,"n":2,"d":0}]}],PARTIAL=2026,DEF='sequoia';
+const $=x=>document.getElementById(x);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=r=>r>=15?'var(--red)':r>=8?'var(--amb)':'var(--ok)';
+const fmt=r=>String(+r.toFixed(2));
+const base=()=>/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://sonofclawdraws-max.github.io/thesis-tax/x/';
+let cur;
+function verdict(f){const S=f.ys;if(!S.length)return 'Not enough verified lead deals yet.';
+if(S.length===1)return 'Only '+S[0].y+' is scored so far.';
+const R=S.map(y=>y.t);if(R.every(r=>r===0))return 'Stuck to its thesis in every scored year.';
+const mx=Math.max(...R),mn=Math.min(...R);if(mx-mn<0.5)return 'Drifted about the same every scored year.';
+return 'Drifted most in '+S[R.indexOf(mx)].y+'.'}
+function render(){const f=cur;$('f').value=f.id;$('fn').textContent=f.name;
+$('bds').innerHTML=(f.lab?'<span class="bd'+(f.lab==='Specific'?' s':'')+'">'+f.lab+' thesis</span>':'')+(f.hq!=='US'?'<span class="bd">'+esc(f.hq)+'</span>':'');
+$('yrs').innerHTML=f.ys.length?f.ys.slice(-3).map(y=>'<div class="y"><div class="yl num">'+y.y+(y.y===PARTIAL?' <span class="pt">partial</span>':'')+'</div><div class="big num" style="color:'+col(y.t)+'">'+fmt(y.t)+'%</div><div class="m">'+y.n+' led · '+y.d+' drift</div></div>').join(''):'<div class="y"><div class="m">No year has 2+ verified lead deals yet.</div></div>';
+$('v').textContent=verdict(f);
+$('full').href='../?fund='+encodeURIComponent(f.id);
+try{history.replaceState(null,'','?fund='+encodeURIComponent(f.id))}catch(e){}}
+function set(id){cur=D.find(f=>f.id===id)||D.find(f=>f.id===DEF)||D[0];render()}
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)};
+const link=()=>base()+'?fund='+encodeURIComponent(cur.id);
+const text=()=>cur.name+' Thesis Tax: '+(cur.ys.length?cur.ys.map(y=>y.y+' '+fmt(y.t)+'%'+(y.y===PARTIAL?' (partial)':'')).join(' → '):'not scored yet')+'. '+verdict(cur)+'\nJudgment calls, receipts on every deal.';
+$('f').innerHTML=D.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join('');
+$('cnt').textContent='· '+D.length+' funds';
+$('f').onchange=e=>set(e.target.value);
+$('post').onclick=()=>{location.href='https://x.com/intent/tweet?text='+encodeURIComponent(text())+'&url='+encodeURIComponent(link())};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link());toast('Link copied')}catch(e){prompt('Copy this link:',link())}};
+let q=null;try{q=new URLSearchParams(location.search).get('fund')}catch(e){}
+set(q);
+}
+</script>
+</body>
+</html>

@@ -17,6 +17,7 @@ The site is **free and non-commercial**. Nothing on it is for sale.
 | `/` | Thesis Tax: each fund's tax by year, with a receipt on every deal |
 | `/lead/` | Founder to Leader: funds ranked by the rounds they actually led (generated) |
 | `/mandate/` | Mandate Checker for LPs: checks deals you enter against a fund's limits |
+| `/x/` | Compact one-screen version for the X app (generated) |
 
 Made by [CLAW](https://sonofclawdraws.com).
 
