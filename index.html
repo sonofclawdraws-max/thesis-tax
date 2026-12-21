@@ -117,10 +117,13 @@ footer{border-top:3px double var(--ink);padding:18px 0 40px;margin-top:30px;font
 footer p{margin:0 0 8px;max-width:90ch}
 @media (max-width:760px){.row{grid-template-columns:1fr 132px}.row .rnd,.row .note{grid-column:1/-1}.row.head{display:none}.theses{grid-template-columns:1fr}.stamp{display:none}.tag{font-size:16px}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>/* shared suite bar: same on all three apps */.suite{background:var(--card);border-bottom:1px solid var(--line)}.suite .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;min-height:52px;max-width:1100px}.suite .brand{font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto;padding:12px 0}.suite .tab{font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap}.suite .tab:hover{color:var(--ink)}.suite .tab[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}@media(max-width:600px){.suite .brand{width:100%;padding:10px 0 0}.suite .wrap{gap:0 16px}.suite .tab{font-size:13px}}header{border-bottom:3px solid var(--ink)}h1{font-size:clamp(40px,7vw,60px)!important;font-weight:800;line-height:1!important;letter-spacing:-1.5px}.wrap{max-width:1100px}</style>
 </head>
 <body>
+<nav class="suite" aria-label="Thesis Tax apps"><div class="wrap"><a class="brand" href="./">Thesis Tax</a><a class="tab" href="./" aria-current="page">Check a VC</a><a class="tab" href="./lead/">Founder → Leader</a><a class="tab" href="./mandate/">Mandate Checker</a></div></nav>
 <header><div class="wrap top">
-<div><div class="form">Form TT-1 · Annual thesis return</div><h1>Thesis Tax</h1><p class="tag">Did this VC stick to its own thesis? Scored year by year, through every bull and bust.</p><p class="tag" style="font-size:15px;margin-top:4px"><a href="lead/">Founders: find who will lead your round →</a> · <a href="mandate/">LPs: check a fund against its mandate →</a></p></div>
+<div><div class="form">Form TT-1 · Annual thesis return</div><h1>Thesis Tax</h1><p class="tag">Did this VC stick to its own thesis? Scored year by year, through every bull and bust.</p></div>
 <div class="stamp">Judgment, not fact</div>
 </div></header>
 
