@@ -128,16 +128,16 @@ footer p{margin:0 0 8px;max-width:90ch}
 <section class="pick" aria-label="Pick a fund">
 <label for="fundSel">Check a VC <span class="num" id="cnt"></span></label>
 <select id="fundSel"></select>
-<p class="key"><b>0%</b> fits its own thesis · <b>10%</b> stretch · <b>25%</b> style drift. <b>Scores are judgment calls, receipts on every deal.</b></p>
+<p class="key"><b>Core</b> (0%) fits its own thesis · <b>Adjacent bet</b> (10%) · <b>Outside stated focus</b> (25%). <b>On-thesis</b> = share of led deals rated Core. <b>Scores are judgment calls, receipts on every deal.</b></p>
 <p class="key" id="badgeKey"><span class="bdg spec">Specific thesis</span> means the fund's thesis names a concrete sector, industry, or narrow technology domain. These labels are inferred by the author from the thesis text, not stated by the fund. A low score can also mean a loose thesis.</p>
 <p class="dnote"><b>Partial coverage.</b> Deal lists are the public lead announcements found so far, not each fund's full portfolio. Most funds have only 2021 and 2026 scored, and <b>2026 is a partial year</b> (deals through mid-December 2026). Every rate and thesis label is a judgment call. Where each record came from: <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/DATA_PROVENANCE.md" target="_blank" rel="noopener">data provenance ledger</a>.</p>
 </section>
 
 <section class="niche" id="niche" aria-labelledby="nicheh">
-<h2 id="nicheh">Niche funds that stick to it</h2>
+<h2 id="nicheh">Thesis-True leaderboard: funds that stick to their word</h2>
 <p class="rule">Specific thesis = names a concrete sector, industry, or narrow technology domain; Generic = only a stage, a region, “tech”, founders, “frontier technology”, or a broad list. Labels use only the thesis text shown for each year.</p>
 <p class="rule">Order: Specific thesis first, then the lowest average tax across scored years, then name. Funds with no scored year go last.</p>
-<table class="nt"><thead><tr><th class="n">#</th><th>Fund</th><th>Thesis</th><th class="n">Avg tax</th></tr></thead><tbody id="nt"></tbody></table>
+<table class="nt"><thead><tr><th class="n">#</th><th>Fund</th><th>Thesis</th><th class="n">On-thesis</th><th class="n">Avg tax</th></tr></thead><tbody id="nt"></tbody></table>
 <button class="more" id="nicheMore" type="button" aria-expanded="false">Show all funds</button>
 </section>
 
@@ -160,7 +160,7 @@ footer p{margin:0 0 8px;max-width:90ch}
 
 <section class="all" aria-labelledby="allh">
 <h2 class="s" id="allh">All funds · tax by year</h2>
-<div class="sortbar"><label for="sortSel">Sort by</label><select id="sortSel"><option value="niche">Niche funds that stick to it</option><option value="name">Name (A to Z)</option></select></div>
+<div class="sortbar"><label for="sortSel">Sort by</label><select id="sortSel"><option value="niche">Thesis-True leaderboard</option><option value="name">Name (A to Z)</option></select></div>
 <table class="lt"><thead><tr id="lth"><th>Fund · thesis label</th></tr></thead><tbody id="lt"></tbody></table>
 <p class="meta">— means not enough verified lead deals yet. * 2026 is a partial year (deals through mid-December 2026). Thesis labels are the author's inference.</p>
 </section>
@@ -213,13 +213,16 @@ const tlYears=f=>Object.keys(TL[f.id]||{}).map(Number).sort((a,b)=>a-b);
 const curLab=f=>{const t=tlYears(f);return t.length?labOf(f,t[t.length-1]):null};
 const widened=f=>{const t=tlYears(f);return t.length>1&&labOf(f,t[0])==='Specific'&&labOf(f,t[t.length-1])==='Generic'};
 const avgTax=f=>{const s=scored(f).map(rate);return s.length?s.reduce((a,b)=>a+b,0)/s.length:null};
+const onThesis=f=>{const D=scored(f).flatMap(y=>y.deals);return D.length?Math.round(100*D.filter(d=>d.rate===0).length/D.length):null};
+const updatedOpenly=f=>f.years.some(y=>/rewritten/i.test(y.thesis||''));
+const openNote=f=>updatedOpenly(f)?'<span class="bdg spec" data-open="1" title="The fund publicly rewrote its thesis to match what it now backs">Thesis updated openly</span>':'';
 const byName=(a,b)=>a.name.toLowerCase()<b.name.toLowerCase()?-1:a.name.toLowerCase()>b.name.toLowerCase()?1:0;
 const nicheRank=FUNDS.slice().sort((a,b)=>{const ua=avgTax(a)===null,ub=avgTax(b)===null;if(ua!==ub)return ua?1:-1;const sa=curLab(a)==='Specific'?0:1,sb=curLab(b)==='Specific'?0:1;if(sa!==sb)return sa-sb;const d=avgTax(a)-avgTax(b);if(Math.abs(d)>1e-9)return d;return byName(a,b)});
 const badge=(lab,yr)=>lab?'<span class="bdg'+(lab==='Specific'?' spec':'')+'" data-label="'+lab+'"'+(yr?' data-year="'+yr+'"':'')+'>'+(lab==='Specific'?'Specific thesis':'Generic thesis')+(yr?' · '+yr:'')+'</span>':'';
 const wideNote=f=>widened(f)?'<span class="bdg wide" data-wide="1">Thesis widened</span>':'';
 let nicheAll=false,sortMode='niche';
 function renderNiche(){const list=nicheAll?nicheRank:nicheRank.filter(f=>curLab(f)==='Specific'&&avgTax(f)!==null);
-$('nt').innerHTML=list.map(f=>{const i=nicheRank.indexOf(f)+1;const a=avgTax(f);return '<tr data-fund="'+esc(f.id)+'" data-rank="'+i+'"><td class="n num">'+i+'</td><td><button type="button" data-fund="'+esc(f.id)+'">'+esc(f.name)+'</button>'+(widened(f)?'<br>'+wideNote(f):'')+'</td><td>'+(curLab(f)?badge(curLab(f)):'<span class="meta">No thesis text</span>')+'</td><td class="n num">'+(a===null?'—':fmt(a)+'%')+'</td></tr>'}).join('');
+$('nt').innerHTML=list.map(f=>{const i=nicheRank.indexOf(f)+1;const a=avgTax(f);return '<tr data-fund="'+esc(f.id)+'" data-rank="'+i+'"><td class="n num">'+i+'</td><td><button type="button" data-fund="'+esc(f.id)+'">'+esc(f.name)+'</button>'+(widened(f)?'<br>'+wideNote(f):'')+(updatedOpenly(f)?'<br>'+openNote(f):'')+'</td><td>'+(curLab(f)?badge(curLab(f)):'<span class="meta">No thesis text</span>')+'</td><td class="n num"><b>'+(onThesis(f)===null?'—':onThesis(f)+'%')+'</b></td><td class="n num">'+(a===null?'—':fmt(a)+'%')+'</td></tr>'}).join('');
 $('nicheMore').textContent=nicheAll?'Show niche funds only':'Show all '+FUNDS.length+' funds';$('nicheMore').setAttribute('aria-expanded',String(nicheAll));
 document.querySelectorAll('#nt tr').forEach(tr=>tr.classList.toggle('on',!!cur&&tr.dataset.fund===cur.id))}
 function renderTable(){const list=sortMode==='niche'?nicheRank:FUNDS.slice().sort(byName);
@@ -238,22 +241,22 @@ function verdict(f){const S=scored(f);
 if(!S.length)return NA+' for any year.';
 if(S.length===1)return 'Only '+S[0].year+' is scored so far: '+fmt(rate(S[0]))+'%.';
 const R=S.map(rate);if(R.every(r=>r===0))return 'Stuck to its thesis in every scored year ('+S.map(y=>y.year).join(', ')+').';
-const mx=Math.max(...R),mn=Math.min(...R);if(mx-mn<0.5)return 'Drifted about the same in every scored year.';
-const w=S[R.indexOf(mx)];return 'Drifted most in '+w.year+(LABEL[w.year]?', the '+LABEL[w.year].toLowerCase():'')+'.'}
+const mx=Math.max(...R),mn=Math.min(...R);if(mx-mn<0.5)return 'About as on-thesis in every scored year.';
+const w=S[R.indexOf(mx)];return 'Furthest from its stated focus in '+w.year+(LABEL[w.year]?', the '+LABEL[w.year].toLowerCase():'')+'.'}
 function render(){const f=cur;
 $('fundSel').value=f.id;
 $('fname').textContent=f.name;
 $('verdict').textContent=verdict(f);
 {const S=scored(f),U=fYears(f).filter(yr=>!yOf(f,yr));$('cov').textContent='Coverage: '+(S.length?S.length+' scored year'+(S.length>1?'s':'')+' ('+S.map(y=>y.year+' · '+y.deals.length+' deals').join(', ')+')':'no scored years')+(U.length?'; not scored: '+U.join(', '):'')+'. Only public lead announcements found so far, not the full portfolio.'+(S.some(y=>y.year===PARTIAL)?' '+PARTIAL+' is a partial year.':'')}
 const FY=fYears(f);
-$('fbadges').innerHTML=tlYears(f).map(yr=>badge(labOf(f,yr),yr)).join('')+wideNote(f);
+$('fbadges').innerHTML=tlYears(f).map(yr=>badge(labOf(f,yr),yr)).join('')+wideNote(f)+openNote(f);
 $('vs').innerHTML=FY.map(yr=>{const y=yOf(f,yr);
 if(!y)return '<div class="yc" data-year="'+yr+'"><div class="yr num">'+yr+' · '+LABEL[yr]+PT(yr)+'</div><div class="na" data-score="na">'+NA+'</div><div class="meta">'+esc((f.unscored||{})[yr]||'')+'</div></div>';
-const r=rate(y);return '<div class="yc" data-year="'+yr+'"><div class="yr num">'+yr+' · '+LABEL[yr]+PT(yr)+'</div><div class="big num" data-score="'+fmt(r)+'" style="color:'+col(r)+'">'+fmt(r)+'%</div><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,r*4)+'%"></i></div><div class="meta">'+y.deals.length+' led deals · '+y.deals.filter(d=>d.rate===25).length+' style drift</div></div>'}).join('');
+const r=rate(y);return '<div class="yc" data-year="'+yr+'"><div class="yr num">'+yr+' · '+LABEL[yr]+PT(yr)+'</div><div class="big num" data-score="'+fmt(r)+'" style="color:'+col(r)+'">'+fmt(r)+'%</div><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,r*4)+'%"></i></div><div class="meta">'+y.deals.filter(d=>d.rate===0).length+' of '+y.deals.length+' led deals core fit · '+y.deals.filter(d=>d.rate===25).length+' outside stated focus</div></div>'}).join('');
 $('theses').innerHTML=FY.map(yr=>{const y=yOf(f,yr);if(!y)return '';return '<div class="tb"><h3 class="num">'+yr+' stated thesis</h3><div class="fbadges">'+badge(labOf(f,yr))+(yr===FY[FY.length-1]?wideNote(f):'')+'</div><p>'+esc(y.thesis)+'</p><div class="meta">'+(safeUrl(y.src)?'<a href="'+esc(y.src)+'" target="_blank" rel="noopener">Thesis source ↗</a>':'')+'</div></div>'}).join('');
 $('sched').innerHTML=FY.map((yr,i)=>{const y=yOf(f,yr);const h='<div class="sh"><h2 class="s">Schedule '+String.fromCharCode(65+i)+' · <span class="num">'+yr+'</span> '+LABEL[yr]+PT(yr)+'</h2><div class="meta num">'+(y?'Tax due: '+fmt(rate(y))+'%':'Not scored')+'</div></div>';
 if(!y)return '<div class="sched">'+h+'<div class="empty">'+NA+'.'+((f.unscored||{})[yr]?' '+esc(f.unscored[yr]):'')+'</div></div>';
-return '<div class="sched">'+h+'<div class="row head"><div>Company</div><div>Round (fund led)</div><div>Why this rate</div><div>Rate</div></div>'+y.deals.map(d=>'<div class="row" data-rate="'+d.rate+'"><div class="co">'+esc(d.co)+'<br><a href="'+esc(safeUrl(d.src))+'" target="_blank" rel="noopener">Receipt ↗</a></div><div class="rnd num">'+esc(d.round)+'</div><div class="note">'+esc(d.note)+'</div><div class="seg" role="img" aria-label="Rate for '+esc(d.co)+': '+d.rate+'%">'+[0,10,25].map(v=>'<span class="'+(d.rate===v?'on r'+v:'')+'" aria-hidden="true">'+v+'%</span>').join('')+'</div></div>').join('')+'</div>'}).join('');
+return '<div class="sched">'+h+'<div class="row head"><div>Company</div><div>Round (fund led)</div><div>Why this fit</div><div>Fit</div></div>'+y.deals.map(d=>'<div class="row" data-rate="'+d.rate+'"><div class="co">'+esc(d.co)+'<br><a href="'+esc(safeUrl(d.src))+'" target="_blank" rel="noopener">Receipt ↗</a></div><div class="rnd num">'+esc(d.round)+'</div><div class="note">'+esc(d.note)+'</div><div class="seg" role="img" aria-label="Rate for '+esc(d.co)+': '+d.rate+'%">'+[0,10,25].map(v=>'<span class="'+(d.rate===v?'on r'+v:'')+'" aria-hidden="true">'+({0:'Core',10:'Adjacent',25:'Outside'})[v]+'</span>').join('')+'</div></div>').join('')+'</div>'}).join('');
 document.querySelectorAll('#lt tr,#nt tr').forEach(tr=>tr.classList.toggle('on',tr.dataset.fund===f.id));
 $('prof').innerHTML=profile(f);
 $('manual').style.display='none';
@@ -286,7 +289,7 @@ g.strokeStyle='#141414';g.lineWidth=2;g.beginPath();g.moveTo(60,214);g.lineTo(W-
 g.fillStyle='#141414';g.font='800 40px '+F;g.fillText(f.name,60,272);
 const CY=(()=>{const S=scored(f).map(y=>y.year);return S.length?S.slice(-4):fYears(f).slice(-2)})(),cw=(W-120)/CY.length,fs=Math.min(112,Math.floor(cw*0.38));
 CY.forEach((yr,i)=>{const x=60+i*cw,y=yOf(f,yr);g.fillStyle='#5a564f';g.font='600 '+(CY.length>2?18:22)+'px '+M;g.fillText(yr+(LABEL[yr]?' · '+LABEL[yr].toUpperCase():'')+(yr===PARTIAL?' (PARTIAL)':''),x,326);
-if(y){const r=rate(y);g.fillStyle=r>=15?'#c81e17':r>=8?'#9a5700':'#2f6b3a';g.font='700 '+fs+'px '+M;g.fillText(fmt(r)+'%',x-4,450);g.fillStyle='#5a564f';g.font='400 '+(CY.length>2?16:20)+'px '+F;g.fillText(y.deals.length+' deals led · '+y.deals.filter(d=>d.rate===25).length+' drift',x,488)}
+if(y){const r=rate(y);g.fillStyle=r>=15?'#c81e17':r>=8?'#9a5700':'#2f6b3a';g.font='700 '+fs+'px '+M;g.fillText(fmt(r)+'%',x-4,450);g.fillStyle='#5a564f';g.font='400 '+(CY.length>2?16:20)+'px '+F;g.fillText(y.deals.length+' deals led · '+y.deals.filter(d=>d.rate===0).length+' core fit',x,488)}
 else{g.fillStyle='#5a564f';g.font='700 '+(CY.length>2?22:30)+'px '+F;g.fillText('Not enough verified',x,410);g.fillText('lead deals yet',x,448)}});
 g.strokeStyle='#dcd8cf';g.lineWidth=1;g.beginPath();g.moveTo(60,540);g.lineTo(W-60,540);g.stroke();
 g.fillStyle='#141414';g.font='600 20px '+F;g.fillText('0% fits thesis · 10% stretch · 25% style drift · Judgment, not fact. Receipts on every deal.',60,580);
