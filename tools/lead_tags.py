@@ -73,3 +73,11 @@ T.update({"FurtherAI": "aiapp fin", "Raspberry AI": "aiapp cons", "Grand Games":
 R['Europe'] += "|" + 'Grand Games|Light|voize|GoodFit|Umony|Naboo|Irreducible|Sizable Energy|Phasecraft|Rerun|Zauber|Latent Labs'
 R['Asia & Pacific'] += "|" + 'Lorikeet|Pluralis Research'
 R["Africa & LatAm"] += "|" + "Stitch|Takenos"
+
+# pre-seed/seed lead funds batch (tools/lead_extra.json)
+T.update({"Pomelo Care": "health cons", "Solidroad": "aiapp saas", "Vybe": "aiapp", "Genera": "ai dev", "Mach9": "aiapp ind", "Reset Financial Technologies": "fin", "Empromptu": "ai dev saas", "Honey Homes": "prop cons", "Parallax Worlds": "hw dev ai", "Wavedash": "cons", "Coolant": "climate", "Reco": "sec saas", "Tessl": "ai dev", "Agentuity": "ai dev", "Baz": "ai dev", "Subvocal": "ai hw", "Hesper AI": "aiapp fin", "LarpGPT": "aiapp cons", "Tildei": "saas aiapp", "Memories.ai": "ai", "Supermemory": "ai dev", "Cavela": "saas", "Upscribe": "saas cons", "Bezi": "dev saas", "Stark": "saas dev", "Phinity Labs": "ai hw", "New Generation": "aiapp cons", "Riverline AI": "aiapp", "Nirva Labs": "ai", "Mura": "cons", "Mentium": "aiapp ind", "Magic": "saas cons", "Climatic": "health cons", "Tokaido Health": "health", "Forgepoint": "aiapp ind", "Prelude": "dev sec", "Omniscient": "aiapp saas", "Resolyst": "aiapp health", "Embedd": "hw dev ai", "Breedr": "climate saas", "Concretene": "climate ind", "Human Native AI": "ai", "NiaHealth": "health", "Marloo": "fin saas aiapp", "Adora": "saas aiapp", "Aplazo": "fin", "Neta": "cons", "Crabi": "fin", "DolarApp": "fin", "Brinta": "saas", "CXC": "fin", "Sensate": "cons health hw", "Intellivisa": "aiapp"})
+R['Europe'] += "|" + 'Breedr|Concretene|Embedd|Human Native AI|Omniscient|Prelude|Resolyst|Solidroad|Tessl'
+R['Israel'] += "|" + 'Reco'
+R['Canada'] += "|" + 'LarpGPT|NiaHealth'
+R['Asia & Pacific'] += "|" + 'Adora|Marloo'
+R['Africa & LatAm'] += "|" + 'Aplazo|Brinta|CXC|Crabi|DolarApp|Neta'

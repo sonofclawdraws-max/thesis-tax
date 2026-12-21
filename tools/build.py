@@ -34,8 +34,13 @@ FUNDS = json.loads(re.search(r'const FUNDS=(\[.*?\]);\n', SRC, re.S).group(1))
 TL = json.loads(re.search(r'const TL=(\{.*?\});\n', SRC, re.S).group(1))
 REG = {c: r for r, v in R.items() for c in v.split('|')}
 # Extra lead rounds for Founder to Leader only (never scored on Thesis Tax): tools/lead_extra.json
-EXTRA = json.loads(rd('tools/lead_extra.json'))['deals']
-_ids = {f['id'] for f in FUNDS}
+_X = json.loads(rd('tools/lead_extra.json'))
+EXTRA = _X['deals']
+# Funds that appear on Founder to Leader only (no Thesis Tax score). 'years' holds the fund site so classify() knows its domain.
+LEADFUNDS = [{'id': f['id'], 'name': f['name'], 'hq': f['hq'], 'years': [{'src': f['site']}]} for f in _X.get('funds', [])]
+FNAME = {f['id']: f for f in FUNDS + LEADFUNDS}
+assert not ({f['id'] for f in FUNDS} & {f['id'] for f in LEADFUNDS}), 'lead-only fund id clashes with a scored fund'
+_ids = set(FNAME)
 assert all(x['fund'] in _ids for x in EXTRA), 'lead_extra.json names a fund that is not in index.html'
 
 # ---------------------------------------------------------------- lead page
@@ -87,9 +92,20 @@ def build_lead():
         out.append({"id": f['id'], "name": f['name'], "hq": FUNDREGION.get(f['id'], 'US'),
                     "tax": round(sum(sc) / len(sc), 1) if sc else None, "nys": len(sc),
                     "lab": tl[max(tl, key=int)] if tl else None, "deals": deals})
+    for f in LEADFUNDS:
+        deals = []
+        for d in (x for x in EXTRA if x['fund'] == f['id']):
+            a, fx = amount(d['round'])
+            st, inf = stage(d['round'], a, False)
+            rg = REG.get(d['co'])
+            deals.append({"co": d['co'], "yr": d['year'], "rd": d['round'], "st": st, "inf": inf, "tok": False,
+                          "fx": fx, "amt": a, "sec": T[d['co']].split(), "rg": rg or 'US', "rgi": rg is None,
+                          "src": d['src'], "note": d['note'], "x": 1})
+        out.append({"id": f['id'], "name": f['name'], "hq": f['hq'], "tax": None, "nys": 0, "lab": None, "deals": deals})
     deals = [d for f in out for d in f['deals']]
     years = sorted({d['yr'] for d in deals})
-    yrs = ', '.join(map(str, years[:-1])) + ' and ' + str(years[-1]) if len(years) > 1 else str(years[0])
+    yrs = (f'{years[0]} to {years[-1]}' if len(years) > 3 else
+           ', '.join(map(str, years[:-1])) + ' and ' + str(years[-1]) if len(years) > 1 else str(years[0]))
     stats = {'deals': len(deals), 'inferred stage': sum(d['inf'] for d in deals), 'token': sum(d['tok'] for d in deals),
              'fx': sum(d['fx'] for d in deals), 'region default': sum(d['rgi'] for d in deals),
              'no stage': sum(d['st'] is None for d in deals)}
@@ -240,13 +256,13 @@ def build_provenance(lead):
                                       added(it[3]), fl))
     extra_rows = []
     for d in EXTRA:
-        kind, fl = classify(d['src'], next(f for f in FUNDS if f['id'] == d['fund']), d['co'])
+        kind, fl = classify(d['src'], FNAME[d['fund']], d['co'])
         ld = leadmap[(d['fund'], d['co'], d['year'])]
         notes = [n for n, k in (('stage inferred from round size', 'inf'), ('size converted to USD at a fixed rate', 'fx'),
                                 ('region defaulted to US', 'rgi')) if ld[k]]
         m = re.search(r'(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})', d['round'])
         if not m: notes.append('no announcement month in the record')
-        extra_rows.append((next(f['name'] for f in FUNDS if f['id'] == d['fund']), d['year'], d['co'], d['round'],
+        extra_rows.append((FNAME[d['fund']]['name'], d['year'], d['co'], d['round'],
                            d['src'], kind, added(d['src']), fl, '; '.join(notes)))
     for rows, i in ((thesis_rows, 6), (deal_rows, 9), (prof_rows, 6), (extra_rows, 7)):
         for r in rows:
@@ -283,7 +299,8 @@ def build_provenance(lead):
              'snapshot of the fund\'s site.\n')
     L.append(f'\n## Summary\n\n- Funds: {len(FUNDS)} · deals: {len(deal_rows)} · thesis sources: {len(thesis_rows)} · '
              f'profile items: {len(prof_rows)}\n- Deals with a primary source: {primary} of {len(deal_rows)}\n'
-             f'- 2025 lead rounds (Founder to Leader only, not scored): {len(extra_rows)}, {xprimary} with a primary source\n'
+             f'- Extra lead rounds (Founder to Leader only, not scored): {len(extra_rows)}, {xprimary} with a primary source; '
+             f'lead-only funds: {len(LEADFUNDS)} ({", ".join(f["name"] for f in LEADFUNDS)})\n'
              f'- HIGH flags: {flags["HIGH"]} · MEDIUM flags: {flags["MEDIUM"]}\n')
 
     def table(title, head, rows):
@@ -302,15 +319,15 @@ def build_provenance(lead):
     table('Thesis sources (one per fund-year)', ['Fund', 'Year', 'Source', 'Type', 'Captured', 'Added', 'Flag'], thesis_rows)
     table('Deal records', ['Fund', 'Year', 'Company', 'Round as recorded', 'Rate %', 'Announced', 'Source', 'Type',
                            'Added', 'Flag', 'Inferred / notes'], deal_rows)
-    L.append('\n## 2025 lead rounds (Founder to Leader only)\n\nFrom `tools/lead_extra.json`. These rounds help match founders '
-             'to funds; they are **not** rated and do not change any Thesis Tax score, because no 2025 thesis has been '
-             'captured yet. Gathered with AI-assisted web search in December 2026: each source is a page that names the '
+    L.append('\n## Extra lead rounds (Founder to Leader only)\n\nFrom `tools/lead_extra.json`: 2025 rounds for the scored funds, '
+             'plus pre-seed/seed lead funds that have no Thesis Tax score. These rounds help match founders '
+             'to funds; they are **not** rated and do not change any Thesis Tax score. Gathered with AI-assisted web search in December 2026: each source is a page that names the '
              'fund as lead or co-lead. Many are aggregator pages (flagged HIGH below); swap in the announcement when you '
              'find it.\n')
     for r in extra_rows:
         if r[7].startswith('HIGH'):
-            L.append(f'- [ ] **{md(r[2])}** ({md(r[0])}, 2025): {r[4]} · {r[7][6:]}\n')
-    table('2025 lead-round records', ['Fund', 'Year', 'Company', 'Round as recorded', 'Source', 'Type', 'Added', 'Flag',
+            L.append(f'- [ ] **{md(r[2])}** ({md(r[0])}, {r[1]}): {r[4]} · {r[7][6:]}\n')
+    table('Extra lead-round records', ['Fund', 'Year', 'Company', 'Round as recorded', 'Source', 'Type', 'Added', 'Flag',
                                       'Inferred / notes'], extra_rows)
     table('Investment-profile items', ['Fund', 'Group / fact', 'Record', 'Source', 'Type', 'Added', 'Flag'], prof_rows)
     unscored = [(f['name'], y, why) for f in FUNDS for y, why in (f.get('unscored') or {}).items()]

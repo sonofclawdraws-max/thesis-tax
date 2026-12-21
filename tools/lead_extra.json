@@ -1,5 +1,5 @@
 {
- "_about": "2025 lead and co-lead rounds for Founder to Leader only. Not scored on Thesis Tax (no 2025 thesis captured yet). Gathered with AI-assisted web search in Dec 2026; each row links the page that names the fund as lead or co-lead.",
+ "_about": "Extra lead and co-lead rounds for Founder to Leader only, never scored on Thesis Tax: 2025 rounds for the scored funds, plus pre-seed/seed lead funds (all years) that have no Thesis Tax score. Gathered with AI-assisted web search in Dec 2026; each row links the page that names the fund as lead or co-lead.",
  "deals": [
   {
    "fund": "a16z",
@@ -672,6 +672,550 @@
    "round": "Seed · $9.3M · Dec 2025",
    "note": "AI startup.",
    "src": "https://neuronfeed.com/investors/conviction-ventures"
+  },
+  {
+   "fund": "firstround",
+   "year": 2021,
+   "co": "Pomelo Care",
+   "round": "Seed · led · 2021",
+   "note": "Virtual maternal health care.",
+   "src": "https://en.wikipedia.org/wiki/First_Round_Capital"
+  },
+  {
+   "fund": "firstround",
+   "year": 2025,
+   "co": "Solidroad",
+   "round": "Seed · $6.5M · Jun 2025",
+   "note": "AI training and QA for customer support teams.",
+   "src": "https://www.thesaasnews.com/news/solidroad-raises-6-5-million-in-seed-round/"
+  },
+  {
+   "fund": "firstround",
+   "year": 2025,
+   "co": "Vybe",
+   "round": "Seed · $10M · Dec 2025",
+   "note": "AI startup.",
+   "src": "https://www.pulse.bot/investors/first-round-capital"
+  },
+  {
+   "fund": "firstround",
+   "year": 2026,
+   "co": "Genera",
+   "round": "Seed · $10M · Aug 2026",
+   "note": "Automates enterprise AI software deployments.",
+   "src": "https://f4.fund/firms/first-round-capital"
+  },
+  {
+   "fund": "firstround",
+   "year": 2026,
+   "co": "Mach9",
+   "round": "Series A · $34M · co-led with Bessemer · Oct 2026",
+   "note": "AI CAD software for civil engineering.",
+   "src": "https://simplify.jobs/c/First-Round-Capital"
+  },
+  {
+   "fund": "precursor",
+   "year": 2024,
+   "co": "Reset Financial Technologies",
+   "round": "Pre-seed · $2.3M · Jul 2024",
+   "note": "Fintech startup.",
+   "src": "https://startupintros.com/news/2024-07-29-reset-financial-technologies-pre-seed"
+  },
+  {
+   "fund": "precursor",
+   "year": 2025,
+   "co": "Empromptu",
+   "round": "Pre-seed · $2M · Dec 2025",
+   "note": "Turns existing software into AI-native apps.",
+   "src": "https://techcrunch.com/2025/12/09/empromptu-raises-2m-pre-seed-to-help-enterprises-build-ai-apps"
+  },
+  {
+   "fund": "pear",
+   "year": 2021,
+   "co": "Honey Homes",
+   "round": "Seed · co-led with Khosla · Jul 2021",
+   "note": "Home-maintenance subscription with in-house handypeople.",
+   "src": "https://pear.vc/author/jill/page/5"
+  },
+  {
+   "fund": "pear",
+   "year": 2025,
+   "co": "Parallax Worlds",
+   "round": "Seed · $4M · Nov 2025",
+   "note": "Reliability testing for robots.",
+   "src": "https://pear.vc/parallax-worlds-seed-round/"
+  },
+  {
+   "fund": "floodgate",
+   "year": 2025,
+   "co": "Wavedash",
+   "round": "Seed · $4.3M · Dec 2025",
+   "note": "Browser-first PC gaming platform.",
+   "src": "https://mobidictum.com/wavedash-4-3m-seed-investment/"
+  },
+  {
+   "fund": "floodgate",
+   "year": 2025,
+   "co": "Coolant",
+   "round": "Seed · $4.3M · co-led with General Catalyst · Oct 2025",
+   "note": "Early-stage startup.",
+   "src": "https://startupintros.com/news/coolant-seed-2025-10-23"
+  },
+  {
+   "fund": "boldstart",
+   "year": 2022,
+   "co": "Reco",
+   "round": "Seed · $4.2M · Jun 2022",
+   "note": "Security for collaboration tools.",
+   "src": "https://boldstart.vc/?p=1602"
+  },
+  {
+   "fund": "boldstart",
+   "year": 2024,
+   "co": "Tessl",
+   "round": "Inception (pre-seed) · $25M · co-led with GV · Nov 2024",
+   "note": "AI-native software development platform.",
+   "src": "https://boldstart.vc/?p=2208"
+  },
+  {
+   "fund": "boldstart",
+   "year": 2025,
+   "co": "Agentuity",
+   "round": "Inception (pre-seed) · $4M · 2025",
+   "note": "Cloud infrastructure for AI agents.",
+   "src": "https://boldstart.vc/news/boldstart-2025-recap/"
+  },
+  {
+   "fund": "boldstart",
+   "year": 2025,
+   "co": "Baz",
+   "round": "Inception (pre-seed) · co-led with Battery · 2025",
+   "note": "AI code review.",
+   "src": "https://boldstart.vc/news/boldstart-2025-recap/"
+  },
+  {
+   "fund": "boldstart",
+   "year": 2025,
+   "co": "Uare.ai",
+   "round": "Inception (pre-seed) · co-led with Mayfield · Nov 2025",
+   "note": "Personal AI models.",
+   "src": "https://boldstart.vc/news/boldstart-2025-recap/"
+  },
+  {
+   "fund": "afore",
+   "year": 2026,
+   "co": "Subvocal",
+   "round": "Pre-seed · $1.3M · Apr 2026",
+   "note": "Silent speech as computer commands.",
+   "src": "https://dealroom.co/news/157874-subvocal-raises-1-3m-pre-seed-to-turn-silent-speech-into-computer-comman/"
+  },
+  {
+   "fund": "afore",
+   "year": 2026,
+   "co": "Hesper AI",
+   "round": "Pre-seed · $1.5M · 2026",
+   "note": "AI agents that investigate insurance claims.",
+   "src": "https://dealroom.co/news/179313-hesper-ai-raises-1-5m-pre-seed-led-by-afore-capital-for-insurance-claims/"
+  },
+  {
+   "fund": "afore",
+   "year": 2026,
+   "co": "LarpGPT",
+   "round": "Pre-seed · $1M · 2026",
+   "note": "AI game, teen-founded.",
+   "src": "https://dealroom.co/news/179261-teen-founded-larpgpt-raises-1m-pre-seed-for-ai-flex-game/"
+  },
+  {
+   "fund": "susa",
+   "year": 2024,
+   "co": "Tildei",
+   "round": "Seed · $6M · Oct 2024",
+   "note": "Conversational marketing platform.",
+   "src": "https://www.thesaasnews.com/news/tildei-raises-6-million-in-seed-round/"
+  },
+  {
+   "fund": "susa",
+   "year": 2025,
+   "co": "Memories.ai",
+   "round": "Seed · $8M · Jul 2025",
+   "note": "AI that searches huge video libraries.",
+   "src": "https://www.descubre.vc/en/news/memories-ai-raises-8m-in-a-seed-round-led-by-susa-ventures-2025-07-24"
+  },
+  {
+   "fund": "susa",
+   "year": 2025,
+   "co": "Supermemory",
+   "round": "Seed · $2.6M · co-led · Oct 2025",
+   "note": "Memory API for AI apps.",
+   "src": "https://www.descubre.vc/en/news/supermemory-raises-2-6m-in-a-seed-round-led-by-susa-ventures-2025-10-06"
+  },
+  {
+   "fund": "susa",
+   "year": 2025,
+   "co": "Cavela",
+   "round": "Seed · $6.6M · Nov 2025",
+   "note": "Early-stage startup.",
+   "src": "https://startupintros.com/news/cavela-seed-2025-11-19"
+  },
+  {
+   "fund": "uncork",
+   "year": 2021,
+   "co": "Upscribe",
+   "round": "Seed · $4M · Aug 2021",
+   "note": "Subscription commerce software.",
+   "src": "https://startupintros.com/news/upscribe-seed-2021-08"
+  },
+  {
+   "fund": "uncork",
+   "year": 2021,
+   "co": "Bezi",
+   "round": "Seed · $3M · Dec 2021",
+   "note": "3D design tools.",
+   "src": "https://medium.com/uncorkcapital"
+  },
+  {
+   "fund": "uncork",
+   "year": 2022,
+   "co": "Stark",
+   "round": "Seed · $6M · Aug 2022",
+   "note": "Accessibility tools for design teams.",
+   "src": "https://www.goodwinlaw.com/news/2022/08/08_29-uncork-capital-leads-starks-6-million"
+  },
+  {
+   "fund": "uncork",
+   "year": 2026,
+   "co": "Phinity Labs",
+   "round": "Seed · $5.2M · Oct 2026",
+   "note": "Autonomous chip design research lab.",
+   "src": "https://traded.co/vc/articles/phinity-labs-raises-5-2m-from-uncork-capital/"
+  },
+  {
+   "fund": "spc",
+   "year": 2025,
+   "co": "New Generation",
+   "round": "Seed · $4.5M · May 2025",
+   "note": "AI for commerce.",
+   "src": "https://traded.co/vc/articles/new-gen-raises-4-5m-seed-led-by-south-park-commons/"
+  },
+  {
+   "fund": "spc",
+   "year": 2026,
+   "co": "Riverline AI",
+   "round": "Seed · Jun 2026",
+   "note": "AI startup.",
+   "src": "https://www.caplight.com/investor/southparkcommons"
+  },
+  {
+   "fund": "spc",
+   "year": 2026,
+   "co": "Nirva Labs",
+   "round": "Seed · Jul 2026",
+   "note": "AI startup.",
+   "src": "https://www.caplight.com/investor/southparkcommons"
+  },
+  {
+   "fund": "lererhippeau",
+   "year": 2025,
+   "co": "Mura",
+   "round": "Seed · $6M · co-led with Level One · May 2025",
+   "note": "Early-stage startup.",
+   "src": "https://startupintros.com/news/2025-05-20-mura-seed"
+  },
+  {
+   "fund": "lererhippeau",
+   "year": 2025,
+   "co": "Mentium",
+   "round": "Seed · $3.2M · Oct 2025",
+   "note": "AI digital workers for freight brokers.",
+   "src": "https://www.prnewswire.com/news-releases/mentium-lands-3-2m-seed-round-to-bring-ai-powered-digital-workers-to-freight-brokerages-302579675.html"
+  },
+  {
+   "fund": "lererhippeau",
+   "year": 2025,
+   "co": "Magic",
+   "round": "Seed · $10M · Oct 2025",
+   "note": "Hospitality technology.",
+   "src": "https://seedtable.com/companies/lerer-hippeau"
+  },
+  {
+   "fund": "lererhippeau",
+   "year": 2026,
+   "co": "Climatic",
+   "round": "Seed · $10M · Jan 2026",
+   "note": "Lung-health wellness.",
+   "src": "https://www.axios.com/pro/health-tech-deals/2026/01/28/climatic-raises-10m-lung-health-respiratory-wellness"
+  },
+  {
+   "fund": "primary",
+   "year": 2026,
+   "co": "Tokaido Health",
+   "round": "Seed · May 2026",
+   "note": "Healthcare startup.",
+   "src": "https://www.caplight.com/investor/primary"
+  },
+  {
+   "fund": "primary",
+   "year": 2026,
+   "co": "Forgepoint",
+   "round": "Seed · $9.8M · Oct 2026",
+   "note": "AI sales tools for factories.",
+   "src": "https://simplify.jobs/c/Primary-Venture-Partners"
+  },
+  {
+   "fund": "seedcamp",
+   "year": 2024,
+   "co": "Prelude",
+   "round": "Seed · $8M · co-led with Singular · Nov 2024",
+   "note": "Fraud-resistant SMS verification API.",
+   "src": "https://tech.eu/on/seedcamp"
+  },
+  {
+   "fund": "seedcamp",
+   "year": 2026,
+   "co": "Omniscient",
+   "round": "Pre-seed · $4.1M · Apr 2026",
+   "note": "Decision intelligence for boards.",
+   "src": "https://c.parsers.vc/fund/seedcamp.com/"
+  },
+  {
+   "fund": "seedcamp",
+   "year": 2026,
+   "co": "Resolyst",
+   "round": "Pre-seed · $3M · co-led with Calm/Storm · Jun 2026",
+   "note": "AI competitive intelligence for health.",
+   "src": "https://nordic9.com/news/semaloop-raised-pre-seed-funding/"
+  },
+  {
+   "fund": "seedcamp",
+   "year": 2026,
+   "co": "Embedd",
+   "round": "Pre-seed · €2.31M · 2026",
+   "note": "Software for physical AI.",
+   "src": "https://thesaasnews.com/news/embedd-raises-2-31m-pre-seed"
+  },
+  {
+   "fund": "localglobe",
+   "year": 2019,
+   "co": "Breedr",
+   "round": "Seed · £2.2M · Mar 2019",
+   "note": "Livestock data and trading.",
+   "src": "https://techcrunch.com/2019/03/14/breedr/"
+  },
+  {
+   "fund": "localglobe",
+   "year": 2023,
+   "co": "Concretene",
+   "round": "Seed · £8M · Jan 2023",
+   "note": "Graphene-enhanced concrete.",
+   "src": "https://tech.eu/tag/local-globe/"
+  },
+  {
+   "fund": "localglobe",
+   "year": 2024,
+   "co": "Human Native AI",
+   "round": "Seed · ~£3M · co-led with Mercuri · 2024",
+   "note": "Marketplace licensing data for AI training.",
+   "src": "https://sg.news.yahoo.com/early-transferwise-backer-local-globe-103100034.html"
+  },
+  {
+   "fund": "golden",
+   "year": 2025,
+   "co": "NiaHealth",
+   "round": "Seed · $4M · Jun 2025",
+   "note": "Preventive health testing.",
+   "src": "https://startupintros.com/news/niahealth-seed-2-2025-06"
+  },
+  {
+   "fund": "blackbird",
+   "year": 2024,
+   "co": "Marloo",
+   "round": "Pre-seed · Apr 2024",
+   "note": "Software for financial advisers.",
+   "src": "https://blackbird.vc/blog/investing-at-day-0-of-marloo"
+  },
+  {
+   "fund": "blackbird",
+   "year": 2026,
+   "co": "Adora",
+   "round": "Seed · $7M · Feb 2026",
+   "note": "Product analytics startup.",
+   "src": "https://blackbird.vc/blog/investment-notes-adora-seed"
+  },
+  {
+   "fund": "blackbird",
+   "year": 2026,
+   "co": "Marloo",
+   "round": "Seed extension · $10M · Apr 2026",
+   "note": "Software for financial advisers.",
+   "src": "https://blackbird.vc/blog/announcing-marloos-10m-series-see"
+  },
+  {
+   "fund": "kaszek",
+   "year": 2021,
+   "co": "Aplazo",
+   "round": "Seed · $5.25M · Aug 2021",
+   "note": "Buy-now-pay-later in Mexico.",
+   "src": "https://latamlist.com/tag/kaszek-ventures/"
+  },
+  {
+   "fund": "kaszek",
+   "year": 2021,
+   "co": "Neta",
+   "round": "Seed · $4.9M · Oct 2021",
+   "note": "Social e-commerce for Mexican shops.",
+   "src": "https://www.bloomberglinea.com/english/neta-a-social-e-commerce-platform-raises-49m-led-by-kaszek/"
+  },
+  {
+   "fund": "kaszek",
+   "year": 2021,
+   "co": "Crabi",
+   "round": "Seed · $4M · Oct 2021",
+   "note": "Car insurance in Mexico.",
+   "src": "https://latamlist.com/tag/kaszek/page/3/"
+  },
+  {
+   "fund": "kaszek",
+   "year": 2022,
+   "co": "DolarApp",
+   "round": "Seed · $5M · co-led with YC · Sep 2022",
+   "note": "Dollar accounts for Mexicans.",
+   "src": "https://latamlist.com/tag/kaszek-ventures/"
+  },
+  {
+   "fund": "kaszek",
+   "year": 2023,
+   "co": "Brinta",
+   "round": "Seed · $5M · Dec 2023",
+   "note": "Uruguayan startup expanding to Brazil.",
+   "src": "https://www.contxto.com/en/deals/kaszek-led-a-usd5-million-investment-round"
+  },
+  {
+   "fund": "kaszek",
+   "year": 2024,
+   "co": "CXC",
+   "round": "Series A · $32.6M · Oct 2024",
+   "note": "Mexican fintech.",
+   "src": "https://latamlist.com/tag/kaszek/page/2/"
+  },
+  {
+   "fund": "incisive",
+   "year": 2023,
+   "co": "Sensate",
+   "round": "Seed · $3.2M · Feb 2023",
+   "note": "Stress-relief device and app.",
+   "src": "https://www.finsmes.com/2023/03/sensate-raises-3-2m-in-seed-funding.html"
+  },
+  {
+   "fund": "incisive",
+   "year": 2026,
+   "co": "Intellivisa",
+   "round": "Pre-seed · $3M · co-led with Mu Ventures · Oct 2026",
+   "note": "AI engine for visas and travel clearance.",
+   "src": "https://www.phocuswire.com/news/startups/ai-travel-clearance-startup-intellivisa-raises-3m"
+  }
+ ],
+ "funds": [
+  {
+   "id": "firstround",
+   "name": "First Round Capital",
+   "hq": "US",
+   "site": "https://firstround.com"
+  },
+  {
+   "id": "precursor",
+   "name": "Precursor Ventures",
+   "hq": "US",
+   "site": "https://precursorvc.com"
+  },
+  {
+   "id": "pear",
+   "name": "Pear VC",
+   "hq": "US",
+   "site": "https://pear.vc"
+  },
+  {
+   "id": "floodgate",
+   "name": "Floodgate",
+   "hq": "US",
+   "site": "https://floodgate.com"
+  },
+  {
+   "id": "boldstart",
+   "name": "Boldstart Ventures",
+   "hq": "US",
+   "site": "https://boldstart.vc"
+  },
+  {
+   "id": "afore",
+   "name": "Afore Capital",
+   "hq": "US",
+   "site": "https://afore.vc"
+  },
+  {
+   "id": "susa",
+   "name": "Susa Ventures",
+   "hq": "US",
+   "site": "https://susaventures.com"
+  },
+  {
+   "id": "uncork",
+   "name": "Uncork Capital",
+   "hq": "US",
+   "site": "https://uncorkcapital.com"
+  },
+  {
+   "id": "spc",
+   "name": "South Park Commons",
+   "hq": "US",
+   "site": "https://southparkcommons.com"
+  },
+  {
+   "id": "lererhippeau",
+   "name": "Lerer Hippeau",
+   "hq": "US",
+   "site": "https://lererhippeau.com"
+  },
+  {
+   "id": "primary",
+   "name": "Primary Venture Partners",
+   "hq": "US",
+   "site": "https://primary.vc"
+  },
+  {
+   "id": "seedcamp",
+   "name": "Seedcamp",
+   "hq": "Europe",
+   "site": "https://seedcamp.com"
+  },
+  {
+   "id": "localglobe",
+   "name": "LocalGlobe",
+   "hq": "Europe",
+   "site": "https://localglobe.vc"
+  },
+  {
+   "id": "golden",
+   "name": "Golden Ventures",
+   "hq": "Canada",
+   "site": "https://golden.ventures"
+  },
+  {
+   "id": "blackbird",
+   "name": "Blackbird Ventures",
+   "hq": "Asia & Pacific",
+   "site": "https://blackbird.vc"
+  },
+  {
+   "id": "kaszek",
+   "name": "Kaszek",
+   "hq": "Africa & LatAm",
+   "site": "https://kaszek.com"
+  },
+  {
+   "id": "incisive",
+   "name": "Incisive Ventures",
+   "hq": "US",
+   "site": "https://incisive.vc"
   }
  ]
 }
