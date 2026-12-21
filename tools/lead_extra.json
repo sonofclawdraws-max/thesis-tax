@@ -1,0 +1,677 @@
+{
+ "_about": "2025 lead and co-lead rounds for Founder to Leader only. Not scored on Thesis Tax (no 2025 thesis captured yet). Gathered with AI-assisted web search in Dec 2026; each row links the page that names the fund as lead or co-lead.",
+ "deals": [
+  {
+   "fund": "a16z",
+   "year": 2025,
+   "co": "FurtherAI",
+   "round": "Series A · $25M · Oct 2025",
+   "note": "AI assistants for insurance workflows.",
+   "src": "https://coverager.com/furtherai-raises-25-million/"
+  },
+  {
+   "fund": "a16z",
+   "year": 2025,
+   "co": "Raspberry AI",
+   "round": "Series A · $24M · Jan 2025",
+   "note": "AI design tools for fashion brands.",
+   "src": "https://startupintros.com/news/raspberry-ai-series-a-2025-01"
+  },
+  {
+   "fund": "balderton",
+   "year": 2025,
+   "co": "Grand Games",
+   "round": "Series A · $30M · Jan 2025",
+   "note": "Turkish mobile game studio.",
+   "src": "https://balderton.com/news"
+  },
+  {
+   "fund": "balderton",
+   "year": 2025,
+   "co": "Light",
+   "round": "Series A · $30M · Sep 2025",
+   "note": "AI-native finance platform from Denmark.",
+   "src": "https://nordic9.com/news/light-raised-30m-in-series-a-funding-led-by-balderton-capital-joined-by-atomico-cherry-ventures-seedcamp-and-entree-capital"
+  },
+  {
+   "fund": "balderton",
+   "year": 2025,
+   "co": "voize",
+   "round": "Series A · $50M · Nov 2025",
+   "note": "AI voice documentation for nursing care.",
+   "src": "https://tech.eu/tag/balderton"
+  },
+  {
+   "fund": "bessemer",
+   "year": 2025,
+   "co": "Strella",
+   "round": "Series A · $14M · Oct 2025",
+   "note": "AI-moderated customer research.",
+   "src": "https://www.prnewswire.com/news-releases/strella-raises-14m-in-series-a-led-by-bessemer-venture-partners-to-re-design-customer-research-for-the-ai-era-302586024.html"
+  },
+  {
+   "fund": "bessemer",
+   "year": 2025,
+   "co": "Graph AI",
+   "round": "Seed · $3M · Oct 2025",
+   "note": "AI for drug-safety monitoring in pharma.",
+   "src": "https://india.entrepreneur.com/news-and-trends/ai-firm-graph-raises-3-million-in-seed-funding-from/498406"
+  },
+  {
+   "fund": "collab",
+   "year": 2025,
+   "co": "Phaidra",
+   "round": "Series B · Oct 2025",
+   "note": "AI control systems for industrial plants and data centers.",
+   "src": "https://www.ropesgray.com/en/news-and-events/news/2025/10/ropes-gray-advised-collaborative-fund-in-leading-series-b-funding-round-for-phaidra"
+  },
+  {
+   "fund": "collab",
+   "year": 2025,
+   "co": "MoldCo",
+   "round": "Seed · $8M · Sep 2025",
+   "note": "Manufacturing startup in Boston.",
+   "src": "https://seedtable.com/investors/collaborative-fund/portfolio"
+  },
+  {
+   "fund": "congruent",
+   "year": 2025,
+   "co": "GridStrong",
+   "round": "Seed · $10M · Sep 2025",
+   "note": "AI for power-grid planning and reliability.",
+   "src": "https://www.thesaasnews.com/news/gridstrong-raises-10-million-in-seed-round/"
+  },
+  {
+   "fund": "congruent",
+   "year": 2025,
+   "co": "Presto EV",
+   "round": "Seed · $15M · Feb 2025",
+   "note": "Electric-vehicle charging.",
+   "src": "https://seedtable.com/companies/congruent-ventures"
+  },
+  {
+   "fund": "congruent",
+   "year": 2025,
+   "co": "Terranova",
+   "round": "Seed · $7M · Nov 2025",
+   "note": "Climate-resilience startup.",
+   "src": "https://startupintros.com/news/2025-11-07-terranova-seed"
+  },
+  {
+   "fund": "dcvc",
+   "year": 2025,
+   "co": "ElectronX",
+   "round": "Series A · $30M · Q4 2025",
+   "note": "Regulated exchange for power derivatives.",
+   "src": "https://www.dcvc.com/news-insights/dcvc-2025-q4-update"
+  },
+  {
+   "fund": "dcvc",
+   "year": 2025,
+   "co": "Remedy Robotics",
+   "round": "Seed · Q4 2025",
+   "note": "Remote robotic stroke and heart care.",
+   "src": "https://www.dcvc.com/news-insights/dcvc-2025-q4-update"
+  },
+  {
+   "fund": "dcvc",
+   "year": 2025,
+   "co": "Radiant",
+   "round": "Series C · $165M · Q2 2025",
+   "note": "Portable nuclear microreactors.",
+   "src": "https://www.dcvc.com/news-insights/dcvc-2025-q2-update"
+  },
+  {
+   "fund": "dcvc",
+   "year": 2025,
+   "co": "Grove Biopharma",
+   "round": "Series A · $30M · Q2 2025",
+   "note": "New therapies (DCVC Bio).",
+   "src": "https://www.dcvc.com/news-insights/dcvc-2025-q2-update"
+  },
+  {
+   "fund": "dcvc",
+   "year": 2025,
+   "co": "AgZen",
+   "round": "Series A · $10M · Q1 2025",
+   "note": "Precision crop spraying (DCVC Bio).",
+   "src": "https://www.dcvc.com/news-insights/dcvc-2025-q1-update/"
+  },
+  {
+   "fund": "dcvc",
+   "year": 2025,
+   "co": "Mythic",
+   "round": "Series D · $125M · Dec 2025",
+   "note": "Analog AI chips.",
+   "src": "https://seedtable.com/companies/dcvc"
+  },
+  {
+   "fund": "amplify",
+   "year": 2025,
+   "co": "DataLane",
+   "round": "Series A · $22.5M · Dec 2025",
+   "note": "AI market intelligence for local businesses.",
+   "src": "https://www.thesaasnews.com/news/datalane-raises-22-5-million-series-a"
+  },
+  {
+   "fund": "eclipse",
+   "year": 2025,
+   "co": "Redwood Materials",
+   "round": "Series E · $350M · Oct 2025",
+   "note": "Battery recycling and materials.",
+   "src": "https://thenextweb.com/news/eclipse-fund-vi-early-growth-iii-1-3-billion"
+  },
+  {
+   "fund": "fifthwall",
+   "year": 2025,
+   "co": "Ridley",
+   "round": "Seed · $6.4M · 2025",
+   "note": "AI platform to sell homes without commission.",
+   "src": "https://news.crunchbase.com/real-estate-property-tech/rebound-ai-fintech-data-eoy-2025/"
+  },
+  {
+   "fund": "fifthwall",
+   "year": 2025,
+   "co": "Wander",
+   "round": "$50M · co-led with QED · 2025",
+   "note": "Vacation rental startup.",
+   "src": "https://www.bisnow.com/national/news/proptech/proptech-climate-vc-heavyweight-fifth-wall-slashes-staff-halts-fundraising-132833"
+  },
+  {
+   "fund": "fifthwall",
+   "year": 2025,
+   "co": "Vero",
+   "round": "co-led with Sunriver Capital · 2025",
+   "note": "Leasing platform.",
+   "src": "https://www.bisnow.com/national/news/proptech/proptech-climate-vc-heavyweight-fifth-wall-slashes-staff-halts-fundraising-132833"
+  },
+  {
+   "fund": "qed",
+   "year": 2025,
+   "co": "Wander",
+   "round": "$50M · co-led with Fifth Wall · 2025",
+   "note": "Vacation rental startup.",
+   "src": "https://www.bisnow.com/national/news/proptech/proptech-climate-vc-heavyweight-fifth-wall-slashes-staff-halts-fundraising-132833"
+  },
+  {
+   "fund": "foundersfund",
+   "year": 2025,
+   "co": "Netic",
+   "round": "Series B · $23M · late 2025",
+   "note": "AI for small service businesses.",
+   "src": "https://www.investmentnews.com/companies/founders-fund/264950"
+  },
+  {
+   "fund": "initialized",
+   "year": 2025,
+   "co": "ZeroEntropy",
+   "round": "Seed · $4.2M · Jul 2025",
+   "note": "Search and retrieval tools for AI apps.",
+   "src": "https://blog.initialized.com/2025/07/supercharging-llms-why-were-excited-to-lead-zeroentropys-4-2m-seed-round/"
+  },
+  {
+   "fund": "initialized",
+   "year": 2025,
+   "co": "Guide Labs",
+   "round": "Seed · $9M · Dec 2025",
+   "note": "Interpretable, auditable AI.",
+   "src": "https://www.pulse.bot/venture-capital/deals/guide-labs-secures-9m-seed-round-to-advance-interpretable-ai-3362611d-a774-47f5-b65d-7b4793a33d8c"
+  },
+  {
+   "fund": "initialized",
+   "year": 2025,
+   "co": "Garage",
+   "round": "Series A · $13.5M · Aug 2025",
+   "note": "E-commerce startup in New York.",
+   "src": "https://seedtable.com/companies/initialized-capital"
+  },
+  {
+   "fund": "initialized",
+   "year": 2025,
+   "co": "Digger",
+   "round": "Seed · $3.6M · Jun 2025",
+   "note": "Developer tools.",
+   "src": "https://seedtable.com/companies/initialized-capital"
+  },
+  {
+   "fund": "khosla",
+   "year": 2025,
+   "co": "Reevo",
+   "round": "Series A · $70M · co-led with Kleiner Perkins · Nov 2025",
+   "note": "AI revenue software.",
+   "src": "https://www.bloomberg.com/news/articles/2025-11-05/khosla-ventures-and-kleiner-perkins-back-ai-startup-reevo"
+  },
+  {
+   "fund": "khosla",
+   "year": 2025,
+   "co": "Fastino",
+   "round": "Seed · $17.5M · May 2025",
+   "note": "Task-specific AI models trained on gaming GPUs.",
+   "src": "https://techcrunch.com/2025/05/07/fastino-trains-ai-models-on-cheap-gaming-gpus-and-just-raised-17-5m-led-by-khosla"
+  },
+  {
+   "fund": "khosla",
+   "year": 2025,
+   "co": "Runlayer",
+   "round": "Seed · $11M · Nov 2025",
+   "note": "Security for AI agents' tool connections.",
+   "src": "https://seedtable.com/companies/runlayer/funding-rounds/seed-2025-11"
+  },
+  {
+   "fund": "khosla",
+   "year": 2025,
+   "co": "Circulate",
+   "round": "Seed · $12M · Jun 2025",
+   "note": "Startup out of stealth.",
+   "src": "https://startupintros.com/news/circulate-seed-2-2025-06"
+  },
+  {
+   "fund": "khosla",
+   "year": 2025,
+   "co": "Astrus",
+   "round": "Seed · $8M · Aug 2025",
+   "note": "AI chip-design tools.",
+   "src": "https://startupintros.com/news/2025-08-01-astrus-seed-2"
+  },
+  {
+   "fund": "lowercarbon",
+   "year": 2025,
+   "co": "Earthmover",
+   "round": "Seed · $7.2M · Sep 2025",
+   "note": "Software for climate and weather data.",
+   "src": "https://www.thesaasnews.com/news/earthmover-raises-7-2-million-seed-round/"
+  },
+  {
+   "fund": "lowercarbon",
+   "year": 2025,
+   "co": "Nevoya",
+   "round": "Seed · $9M · Jul 2025",
+   "note": "Electric trucking freight.",
+   "src": "https://startupintros.com/news/2025-07-01-nevoya-seed"
+  },
+  {
+   "fund": "lowercarbon",
+   "year": 2025,
+   "co": "Terraton",
+   "round": "Seed · $11.5M · co-led with Gigascale · 2025",
+   "note": "Carbon removal.",
+   "src": "https://www.techcompanynews.com/terraton-raises-11-5-million-in-seed-funding-round/"
+  },
+  {
+   "fund": "matrix",
+   "year": 2025,
+   "co": "Channel3",
+   "round": "Seed · $6M · Dec 2025",
+   "note": "A database of every product online, for AI shopping.",
+   "src": "https://www.citybiz.co/?p=782529"
+  },
+  {
+   "fund": "mayfield",
+   "year": 2025,
+   "co": "Aurascape",
+   "round": "Series A · $26M · Apr 2025",
+   "note": "Security for AI use at work.",
+   "src": "https://startupintros.com/news/aurascape-series-a-2025-04"
+  },
+  {
+   "fund": "mayfield",
+   "year": 2025,
+   "co": "Scrunch AI",
+   "round": "Seed · $4M · Mar 2025",
+   "note": "Helps brands show up in AI search.",
+   "src": "https://startupintros.com/news/2025-03-01-scrunch-ai-seed"
+  },
+  {
+   "fund": "mayfield",
+   "year": 2025,
+   "co": "Obot AI",
+   "round": "Seed · $35M · co-led with Nexus · Sep 2025",
+   "note": "Gateway to manage and secure AI agent tools.",
+   "src": "https://www.descubre.vc/en/news/obot-ai-raises-35m-seed-round-co-led-by-mayfield-and-nexus-venture-partners-2025-09-23"
+  },
+  {
+   "fund": "mayfield",
+   "year": 2025,
+   "co": "Upscale AI",
+   "round": "Seed · $100M · co-led · Sep 2025",
+   "note": "Networking for AI data centers.",
+   "src": "https://startupintros.com/news/upscale-ai-seed-2025-09"
+  },
+  {
+   "fund": "mayfield",
+   "year": 2025,
+   "co": "Uare.ai",
+   "round": "Seed · $10.3M · Nov 2025",
+   "note": "Generative AI startup.",
+   "src": "https://seedtable.com/investors/mayfield/portfolio"
+  },
+  {
+   "fund": "notion",
+   "year": 2025,
+   "co": "GoodFit",
+   "round": "Series A · £11M · Sep 2025",
+   "note": "AI data platform for sales teams.",
+   "src": "https://notion.vc/resources/why-we-invested-in-goodfit"
+  },
+  {
+   "fund": "notion",
+   "year": 2025,
+   "co": "Umony",
+   "round": "Series A · $15M · Sep 2025",
+   "note": "Compliance tools for regulated communications.",
+   "src": "https://app.mergerlinks.com/transactions/2025-09-30-umony"
+  },
+  {
+   "fund": "notion",
+   "year": 2025,
+   "co": "Naboo",
+   "round": "Series A · $21M · Jan 2025",
+   "note": "Platform for booking company events and offsites.",
+   "src": "https://startupintros.com/news/naboo-series-a-2025-01"
+  },
+  {
+   "fund": "obvious",
+   "year": 2025,
+   "co": "Obello",
+   "round": "Seed · $8.5M · Nov 2025",
+   "note": "AI graphic design for brands.",
+   "src": "https://www.vcaonline.com/news/2025111318/obello-closes-9-5m-to-transform-how-brands-like-ebay-and-ritual-scale-creative-in-the-age-of-ai/"
+  },
+  {
+   "fund": "obvious",
+   "year": 2025,
+   "co": "Octave Bioscience",
+   "round": "Series C · $35.6M · Sep 2025",
+   "note": "Diagnostics for multiple sclerosis.",
+   "src": "https://seedtable.com/companies/obvious-ventures"
+  },
+  {
+   "fund": "obvious",
+   "year": 2025,
+   "co": "All In Food",
+   "round": "Series A · $4M · Jun 2025",
+   "note": "Food and beverage retail.",
+   "src": "https://seedtable.com/companies/obvious-ventures"
+  },
+  {
+   "fund": "obvious",
+   "year": 2025,
+   "co": "Inductive Bio",
+   "round": "Series A · $25M · May 2025",
+   "note": "Machine learning for drug discovery.",
+   "src": "https://startupintros.com/news/inductive-bio-series-a-2025-05"
+  },
+  {
+   "fund": "pantera",
+   "year": 2025,
+   "co": "Subzero Labs",
+   "round": "Seed · $20M · Aug 2025",
+   "note": "Blockchain for real-world apps.",
+   "src": "https://www.theblock.co/post/365279"
+  },
+  {
+   "fund": "pantera",
+   "year": 2025,
+   "co": "Accountable",
+   "round": "$7.5M · Oct 2025",
+   "note": "Real-time financial verification onchain.",
+   "src": "https://decrypt.co/346590/accountable-raises-7-5m-led-by-pantera-capital-to-set-new-standard-for-real-time-financial-verification?amp=1"
+  },
+  {
+   "fund": "pantera",
+   "year": 2025,
+   "co": "TransCrypts",
+   "round": "Seed · $15M · Oct 2025",
+   "note": "Verified credentials people own.",
+   "src": "https://cryptonews.net/news/blockchain/31762336/"
+  },
+  {
+   "fund": "pantera",
+   "year": 2025,
+   "co": "Gradient Network",
+   "round": "Seed · $10M · co-led with Multicoin · Jun 2025",
+   "note": "Decentralized AI runtime on Solana.",
+   "src": "https://crypto.news/pantera-multicoin-capital-invest-in-solana-ai-project-gradient-network/"
+  },
+  {
+   "fund": "paradigm",
+   "year": 2025,
+   "co": "Irreducible",
+   "round": "Series A · $24M · co-led with Bain Capital Crypto · Jan 2025",
+   "note": "Faster zero-knowledge proofs on custom chips.",
+   "src": "https://www.theblock.co/news/deals/2025-01-30-paradigm-crypto-zkp-infra-irreducible-funding-338036"
+  },
+  {
+   "fund": "paradigm",
+   "year": 2025,
+   "co": "D3 Global",
+   "round": "Series A · $25M · Jan 2025",
+   "note": "Web3 domain infrastructure.",
+   "src": "https://www.theblock.co/post/337728/paradigm-leads-25-million-series-a-round-for-web3-domain-infrastructure-firm-d3-global"
+  },
+  {
+   "fund": "paradigm",
+   "year": 2025,
+   "co": "3Jane",
+   "round": "Seed · $5.2M · Jun 2025",
+   "note": "Onchain unsecured credit lines.",
+   "src": "https://www.theblock.co/news/deals/2025-06-04-paradigm-leads-5-million-seed-round-in-crypto-credit-startup-3jane-356872"
+  },
+  {
+   "fund": "paradigm",
+   "year": 2025,
+   "co": "Liquid",
+   "round": "Seed · $7.6M · Nov 2025",
+   "note": "App that combines crypto perpetuals exchanges.",
+   "src": "https://www.theblock.co/news/deals/2025-11-03-paradigm-leads-funding-perp-dex-aggregator-liquid-377341"
+  },
+  {
+   "fund": "playground",
+   "year": 2025,
+   "co": "xLight",
+   "round": "Series B · $41M · Jul 2025",
+   "note": "Free-electron lasers for chipmaking.",
+   "src": "https://startupintros.com/news/xlight-series-b-2025-07"
+  },
+  {
+   "fund": "playground",
+   "year": 2025,
+   "co": "Snowcap Compute",
+   "round": "$23M · Jun 2025",
+   "note": "Superconducting chips for AI.",
+   "src": "https://techstartups.com/2025/06/23/top-tech-startup-funding-news-for-today-june-23-2025/"
+  },
+  {
+   "fund": "playground",
+   "year": 2025,
+   "co": "PowerLattice",
+   "round": "Series A · $25M · Nov 2025",
+   "note": "Power delivery for AI chips.",
+   "src": "https://seedtable.com/investors/playground-global/portfolio"
+  },
+  {
+   "fund": "playground",
+   "year": 2025,
+   "co": "Sizable Energy",
+   "round": "Series A · $8M · Oct 2025",
+   "note": "Ocean-based long-duration energy storage.",
+   "src": "https://seedtable.com/investors/playground-global/portfolio"
+  },
+  {
+   "fund": "playground",
+   "year": 2025,
+   "co": "Phasecraft",
+   "round": "Series B · $34M · co-led with Plural · Sep 2025",
+   "note": "Quantum computing algorithms.",
+   "src": "https://startupintros.com/news/2025-09-01-phasecraft-series-b"
+  },
+  {
+   "fund": "pointnine",
+   "year": 2025,
+   "co": "Rerun",
+   "round": "Seed · $17M · Mar 2025",
+   "note": "Data tools for robotics and spatial AI.",
+   "src": "https://nordic9.com/news/rerun-raised-17-million-in-seed-funding-led-by-point-nine-capital-with-participation-from-costanoa-sunflower-capital-seedcamp-and-angel-investors"
+  },
+  {
+   "fund": "pointnine",
+   "year": 2025,
+   "co": "Zauber",
+   "round": "Pre-seed · Sep 2025",
+   "note": "AI operating system for logistics.",
+   "src": "https://nordic9.com/news/zauber-in-a-pre-seed-funding-round-led-by-point-nine-capital"
+  },
+  {
+   "fund": "prelude",
+   "year": 2025,
+   "co": "Dexari",
+   "round": "Seed · $2.3M · Jun 2025",
+   "note": "Early-stage startup.",
+   "src": "https://startupintros.com/news/dexari-seed-2025-06-02"
+  },
+  {
+   "fund": "qed",
+   "year": 2025,
+   "co": "Lorikeet",
+   "round": "Series A · $35M · Aug 2025",
+   "note": "AI customer service concierge.",
+   "src": "https://www.thesaasnews.com/news/lorikeet-raises-35-million-in-series-a"
+  },
+  {
+   "fund": "qed",
+   "year": 2025,
+   "co": "Stitch",
+   "round": "Series B · $55M · Apr 2025",
+   "note": "Enterprise payments infrastructure.",
+   "src": "https://ffnews.com/companies/qed-investors"
+  },
+  {
+   "fund": "qed",
+   "year": 2025,
+   "co": "Félix",
+   "round": "Series B · $75M · Apr 2025",
+   "note": "Remittances for Latin American families.",
+   "src": "https://ffnews.com/companies/qed-investors"
+  },
+  {
+   "fund": "radical",
+   "year": 2025,
+   "co": "Latent Labs",
+   "round": "Series A · $40M · co-led with Sofinnova · Feb 2025",
+   "note": "AI models for protein design.",
+   "src": "https://startupintros.com/news/2025-02-13-latent-labs-series-a"
+  },
+  {
+   "fund": "radical",
+   "year": 2025,
+   "co": "Attuned Intelligence",
+   "round": "Seed · $13M · co-led with Threshold · Oct 2025",
+   "note": "AI for healthcare.",
+   "src": "https://c.parsers.vc/fund/radical.vc/"
+  },
+  {
+   "fund": "sequoia",
+   "year": 2025,
+   "co": "Rillet",
+   "round": "Series A · $25M · May 2025",
+   "note": "AI-native accounting system.",
+   "src": "https://techcrunch.com/2025/05/28/rillet-raises-25m-from-sequoia-to-automate-general-ledger-systems-using-ai"
+  },
+  {
+   "fund": "sequoia",
+   "year": 2025,
+   "co": "Juicebox",
+   "round": "Series A · $30M · Sep 2025",
+   "note": "AI recruiting agents.",
+   "src": "https://juicebox.ai/blog/juicebox-secures-36m-to-scale-ai-recruiting-agents-for-enterprise-and-startups-juicebox-ai"
+  },
+  {
+   "fund": "usv",
+   "year": 2025,
+   "co": "Supper",
+   "round": "Seed · $11M · Dec 2025",
+   "note": "AI data platform for company data access.",
+   "src": "https://www.vcaonline.com/news/2025120312/supper-raises-11m-seed-round-to-deliver-an-ai-native-data-platform-that-makes-data-access-effortless-fast-and-reliable/"
+  },
+  {
+   "fund": "usv",
+   "year": 2025,
+   "co": "The Clearing Company",
+   "round": "Seed · $15M · Aug 2025",
+   "note": "Onchain prediction market protocol.",
+   "src": "https://defillama.com/raises/union-square-ventures"
+  },
+  {
+   "fund": "usv",
+   "year": 2025,
+   "co": "Pluralis Research",
+   "round": "$7.6M · co-led with CoinFund · Mar 2025",
+   "note": "Decentralized training of AI models.",
+   "src": "https://defillama.com/raises/union-square-ventures"
+  },
+  {
+   "fund": "variant",
+   "year": 2025,
+   "co": "Pye Finance",
+   "round": "Seed · $5M · co-led with Coinbase Ventures · Dec 2025",
+   "note": "Tradable Solana staking positions.",
+   "src": "https://www.coindesk.com/business/2025/12/08/pye-finance-raises-usd5m-seed-round-led-by-variant-and-coinbase-ventures"
+  },
+  {
+   "fund": "variant",
+   "year": 2025,
+   "co": "Takenos",
+   "round": "Seed · $5M · Oct 2025",
+   "note": "Stablecoin accounts for Latin America.",
+   "src": "https://seedtable.com/investors/variant-fund"
+  },
+  {
+   "fund": "variant",
+   "year": 2025,
+   "co": "Cascade",
+   "round": "Seed · $15M · co-led with Polychain · Dec 2025",
+   "note": "Crypto neo-brokerage.",
+   "src": "https://www.cbinsights.com/investor/variant-fund"
+  },
+  {
+   "fund": "softbank",
+   "year": 2025,
+   "co": "Terabase Energy",
+   "round": "Series C · $130M · Mar 2025",
+   "note": "Automation for building utility-scale solar.",
+   "src": "https://app.mergerlinks.com/transactions/2025-03-13-terabase-energy"
+  },
+  {
+   "fund": "softbank",
+   "year": 2025,
+   "co": "Cast AI",
+   "round": "$108M · co-led with G2 Venture Partners · Apr 2025",
+   "note": "Automates cloud infrastructure management.",
+   "src": "https://www.thestar.com.my/tech/tech-news/2025/04/30/cast-ai-secures-108-million-funding-to-expand-cloud-automation"
+  },
+  {
+   "fund": "eclipse",
+   "year": 2025,
+   "co": "Bedrock Robotics",
+   "round": "Seed · Jul 2025",
+   "note": "Self-driving construction machines.",
+   "src": "https://eclipse.capital/blog/accelerating-industrial-innovation"
+  },
+  {
+   "fund": "eclipse",
+   "year": 2025,
+   "co": "Mind Robotics",
+   "round": "Seed · $115M · 2025",
+   "note": "AI industrial robots, spun out of Rivian.",
+   "src": "https://theaiinsider.tech/?p=44488"
+  },
+  {
+   "fund": "conviction",
+   "year": 2025,
+   "co": "Worktrace AI",
+   "round": "Seed · $9.3M · Dec 2025",
+   "note": "AI startup.",
+   "src": "https://neuronfeed.com/investors/conviction-ventures"
+  }
+ ]
+}
