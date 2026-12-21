@@ -128,7 +128,7 @@ footer p{margin:0 0 8px;max-width:90ch}
 <section class="pick" aria-label="Pick a fund">
 <label for="fundSel">Check a VC <span class="num" id="cnt"></span></label>
 <select id="fundSel"></select>
-<p class="key"><b>Core</b> (0%) fits its own thesis · <b>Adjacent bet</b> (10%) · <b>Outside stated focus</b> (25%). <b>On-thesis</b> = share of led deals rated Core. <b>Scores are judgment calls, receipts on every deal.</b></p>
+<p class="key"><b>Core</b> (0%) fits its own thesis · <b>Adjacent bet</b> (10%) · <b>Outside stated focus</b> (25%). <b>On-thesis</b> = share of led deals rated Core. Small deal counts mean less certainty. <b>Scores are judgment calls, receipts on every deal.</b></p>
 <p class="key" id="badgeKey"><span class="bdg spec">Specific thesis</span> means the fund's thesis names a concrete sector, industry, or narrow technology domain. These labels are inferred by the author from the thesis text, not stated by the fund. A low score can also mean a loose thesis.</p>
 <p class="dnote"><b>Partial coverage.</b> Deal lists are the public lead announcements found so far, not each fund's full portfolio. Most funds have only 2021 and 2026 scored, and <b>2026 is a partial year</b> (deals through mid-December 2026). Every rate and thesis label is a judgment call. Where each record came from: <a href="https://github.com/sonofclawdraws-max/thesis-tax/blob/main/DATA_PROVENANCE.md" target="_blank" rel="noopener">data provenance ledger</a>.</p>
 </section>
@@ -222,7 +222,7 @@ const badge=(lab,yr)=>lab?'<span class="bdg'+(lab==='Specific'?' spec':'')+'" da
 const wideNote=f=>widened(f)?'<span class="bdg wide" data-wide="1">Thesis widened</span>':'';
 let nicheAll=false,sortMode='niche';
 function renderNiche(){const list=nicheAll?nicheRank:nicheRank.filter(f=>curLab(f)==='Specific'&&avgTax(f)!==null);
-$('nt').innerHTML=list.map(f=>{const i=nicheRank.indexOf(f)+1;const a=avgTax(f);return '<tr data-fund="'+esc(f.id)+'" data-rank="'+i+'"><td class="n num">'+i+'</td><td><button type="button" data-fund="'+esc(f.id)+'">'+esc(f.name)+'</button>'+(widened(f)?'<br>'+wideNote(f):'')+(updatedOpenly(f)?'<br>'+openNote(f):'')+'</td><td>'+(curLab(f)?badge(curLab(f)):'<span class="meta">No thesis text</span>')+'</td><td class="n num"><b>'+(onThesis(f)===null?'—':onThesis(f)+'%')+'</b></td><td class="n num">'+(a===null?'—':fmt(a)+'%')+'</td></tr>'}).join('');
+$('nt').innerHTML=list.map(f=>{const i=nicheRank.indexOf(f)+1;const a=avgTax(f);return '<tr data-fund="'+esc(f.id)+'" data-rank="'+i+'"><td class="n num">'+i+'</td><td><button type="button" data-fund="'+esc(f.id)+'">'+esc(f.name)+'</button>'+(widened(f)?'<br>'+wideNote(f):'')+(updatedOpenly(f)?'<br>'+openNote(f):'')+'</td><td>'+(curLab(f)?badge(curLab(f)):'<span class="meta">No thesis text</span>')+'</td><td class="n num"><b>'+(onThesis(f)===null?'—':onThesis(f)+'%')+'</b>'+(onThesis(f)===null?'':'<br><span class="meta" style="font-size:11px">of '+scored(f).reduce((n,y)=>n+y.deals.length,0)+' deals</span>')+'</td><td class="n num">'+(a===null?'—':fmt(a)+'%')+'</td></tr>'}).join('');
 $('nicheMore').textContent=nicheAll?'Show niche funds only':'Show all '+FUNDS.length+' funds';$('nicheMore').setAttribute('aria-expanded',String(nicheAll));
 document.querySelectorAll('#nt tr').forEach(tr=>tr.classList.toggle('on',!!cur&&tr.dataset.fund===cur.id))}
 function renderTable(){const list=sortMode==='niche'?nicheRank:FUNDS.slice().sort(byName);
