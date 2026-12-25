@@ -67,6 +67,7 @@ label small{font-weight:400;color:var(--sub)}
 <label>Where you're based<select id="qReg"><option>US</option><option>Europe</option><option>India</option><option>Asia & Pacific</option><option>Canada</option><option>Israel</option><option>Africa & LatAm</option></select></label>
 <label class="full">Raise size <small>$ millions, optional</small><input id="qAmt" class="num" inputmode="decimal" placeholder="e.g. 3"></label>
 </div>
+<div id="phoneTop" aria-live="polite"></div>
 <div class="secs"><div class="lab">What you build <span style="font-weight:400;color:var(--sub)">· pick up to 3</span></div><div class="chips" id="qSec" role="group" aria-label="Sectors"></div></div>
 </section>
 
@@ -190,7 +191,7 @@ $('qReg').onchange=e=>{Q.reg=e.target.value;render()};
 $('qAmt').oninput=e=>{Q.amt=e.target.value.trim();render()};
 $('qSec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;
 if(Q.secs.includes(k))Q.secs=Q.secs.filter(x=>x!==k);else{if(Q.secs.length>=3){toast('Pick up to 3: tap one to remove it');return}Q.secs=[...Q.secs,k]}
-render();document.querySelector(`[data-s="${k}"]`)?.focus()});
+render();document.querySelector(`[data-s="${k}"]`)?.focus({preventScroll:true})});
 const url=()=>{const b=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://sonofclawdraws-max.github.io/thesis-tax/lead/';return b+'?stage='+Q.stage+'&reg='+encodeURIComponent(Q.reg)+'&s='+Q.secs.join(',')+(Q.amt?'&amt='+encodeURIComponent(Q.amt):'')};
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy blocked here')}};
 $('copy').onclick=()=>{const R=score().filter(r=>r.s>0&&!r.quiet).sort((a,b)=>b.s-a.s).slice(0,10);
@@ -198,6 +199,41 @@ copy(`Lead shortlist: ${STN[Q.stage]} · ${Q.secs.map(s=>SEC[s]).join(', ')} · 
 $('share').onclick=()=>copy(url(),'Link copied');
 render();
 }
+</script>
+
+<style id="phone-shortlist-up">
+#phoneTop { display: none; }
+@media (max-width: 700px) {
+  #phoneTop { display: block; margin: 14px 0 4px; padding-top: 12px; border-top: 2px solid var(--ink); }
+  #phoneTop h2 { margin: 0; font-size: 22px; line-height: 1.15; }
+  #phoneTop .sub { color: var(--sub); margin: 4px 0 8px; font-size: 14px; }
+  #phoneTop ol { list-style: none; margin: 0; padding: 0; }
+  #phoneTop li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 18px; font-weight: 700; }
+  #phoneTop li span { font-weight: 700; width: 1.2em; }
+  #phoneTop li em { margin-left: auto; font-style: normal; font-weight: 700; font-size: 16px; }
+}
+</style>
+
+<script id="phone-shortlist-sync">
+(function () {
+  const box = document.getElementById('phoneTop');
+  const list = document.getElementById('list');
+  if (!box || !list) return;
+  const sync = () => {
+    const rh = document.getElementById('rh');
+    const rs = document.getElementById('rs');
+    const funds = [...list.querySelectorAll('article.fund')].slice(0, 3);
+    const rows = funds.map((f, i) => {
+      const name = f.querySelector('h3')?.textContent.trim() || '';
+      const pct = f.querySelector('.mt b')?.textContent.trim() || '';
+      return `<li><span>${i + 1}</span>${name}<em>${pct}</em></li>`;
+    }).join('');
+    box.innerHTML = `<h2>${rh ? rh.textContent : ''}</h2><p class="sub">${rs ? rs.textContent : ''}</p><ol>${rows}</ol>`;
+  };
+  new MutationObserver(sync).observe(list, { childList: true, subtree: true });
+  new MutationObserver(sync).observe(document.getElementById('rh'), { childList: true, characterData: true, subtree: true });
+  sync();
+})();
 </script>
 </body>
 </html>
